@@ -1,0 +1,8 @@
+<svg viewBox="0 0 92 92" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#232825" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <defs><pattern width="3" height="3" id="dots" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#1b6e66" stroke="none"/></pattern></defs>
+  <circle cx="45" cy="41" r="20" fill="#c8e4df"/>
+  <path d="M27 50Q55 55 57 25A20 20 0 1 1 27 50" fill="url(#dots)" stroke="none"/>
+  <path d="M32 38q1-7 9-10" stroke="white" stroke-width="3"/>
+  <path d="M45 14v-9" transform="rotate(-104 45 41)"/><path d="M45 14v-5" transform="rotate(-91 45 41)"/><path d="M45 14v-9" transform="rotate(-78 45 41)"/><path d="M45 14v-5" transform="rotate(-65 45 41)"/><path d="M45 14v-9" transform="rotate(-52 45 41)"/><path d="M45 14v-5" transform="rotate(-39 45 41)"/><path d="M45 14v-9" transform="rotate(-26 45 41)"/><path d="M45 14v-5" transform="rotate(-13 45 41)"/><path d="M45 14v-9" transform="rotate(0 45 41)"/><path d="M45 14v-5" transform="rotate(13 45 41)"/><path d="M45 14v-9" transform="rotate(26 45 41)"/><path d="M45 14v-5" transform="rotate(39 45 41)"/><path d="M45 14v-9" transform="rotate(52 45 41)"/><path d="M45 14v-5" transform="rotate(65 45 41)"/><path d="M45 14v-9" transform="rotate(78 45 41)"/><path d="M45 14v-5" transform="rotate(91 45 41)"/><path d="M45 14v-9" transform="rotate(104 45 41)"/>
+  <path d="M9 61h73m-62 6h49m-39 6h26m-19 6h12"/>
+</svg>

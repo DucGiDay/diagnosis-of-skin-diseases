@@ -1,6 +1,6 @@
 # Mockup thô
 
-Mở [index.html](index.html) để chọn màn hình, trạng thái và chiều rộng ở thanh dưới. Mỗi màn cũng mở riêng được. Duyệt từ [Giới thiệu](gioi-thieu.html) nếu muốn bắt đầu với vai trò khách.
+Mở [index.html](index.html) để chọn màn hình, trạng thái và chiều rộng ở thanh dưới. Mỗi màn cũng mở riêng được. Duyệt từ [Giới thiệu](about.html) nếu muốn bắt đầu với vai trò khách.
 
 - Luồng chính đi từ đăng nhập đến chọn ảnh, kết quả, gắn vết da hoặc in phiếu.
 - Bấm Chọn ảnh để chuyển thẳng sang khung [ẢNH DA]. Bản mẫu không đọc ảnh, không gọi API và không lưu thay đổi. Chọn trạng thái Đang xử lý trong thanh xem trước để xem riêng bước chờ.

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 126">
+  <defs>
+    <filter id="lift" x="-35%" y="-35%" width="175%" height="185%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#236342" flood-opacity=".2"/>
+      <feDropShadow dx="0" dy="1" stdDeviation=".8" flood-color="#155639" flood-opacity=".14"/>
+    </filter>
+    <clipPath id="frame"><rect width="90" height="66" rx="6"/></clipPath>
+  </defs>
+  <g filter="url(#lift)" transform="rotate(13 92 58)">
+    <rect x="46" y="15" width="95" height="79" rx="11" fill="white"/>
+    <rect x="52" y="21" width="83" height="62" rx="6" fill="#a1e2b6"/>
+    <path d="M52 47q27 26 57 6 17-12 26-9v33q0 6-6 6H58q-6 0-6-6Z" fill="#5abb81"/>
+  </g>
+  <g transform="rotate(-10 78 68)">
+    <rect x="26" y="23" width="104" height="86" rx="12" fill="white" filter="url(#lift)"/>
+    <g transform="translate(33 30)" clip-path="url(#frame)">
+      <rect width="90" height="66" fill="#c1edcc"/>
+      <circle cx="66" cy="17" r="10" fill="#ffb83e"/>
+      <path d="M-4 41 22 23Q26 20 31 25L79 66H-4" fill="#77cc8e"/>
+      <path d="m15 28 7-5q4-3 9 2l6 5-9-2-3 2-3-3Z" fill="#f7fff9"/>
+      <path d="M90 28 67 42 58 39 16 66H90" fill="#47b673"/>
+      <path d="M-4 45Q10 40 39 54T94 64V70H-4" fill="#18874f"/>
+      <path d="M22 70Q45 52 66 50T94 37V69" fill="#095b3b"/>
+      <path d="M-2 19h26q-1-4-7-4-4-9-12-3l-7-1Z" fill="#fff" opacity=".9"/>
+    </g>
+  </g>
+  <circle cx="125" cy="92" r="20.5" fill="#087942" stroke="#fff" stroke-width="4"/>
+  <path d="M117 92h16m-8-8v16" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

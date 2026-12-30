@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiểm tra ảnh | [TÊN DỰ ÁN]</title>
+  <link rel="stylesheet" href="image-check.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="4.8"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 .8 6m-.9-11v5h5M12 7.5V12l3 2"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7q0-3 3-3h4l3 3h7q3 0 3 3v7q0 3-3 3H5q-3 0-3-3ZM3 10.5h18"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v5m0-9v.4"/></symbol>
+    <symbol id="logout" viewBox="0 0 24 24"><path d="M11 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6m-1-8h11m-4-4 4 4-4 4"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+  </svg>
+  <aside>
+    <a class="brand" href="image-check.html">[TÊN DỰ ÁN]</a>
+    <button id="menu" aria-label="Danh mục" aria-controls="navigation" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav id="navigation" aria-label="Điều hướng chính">
+      <a href="image-check.html" aria-current="page"><svg><use href="#scan"/></svg>Kiểm tra ảnh</a>
+      <a href="../history.html"><svg><use href="#history"/></svg>Lịch sử</a>
+      <a href="../skin-spots.html"><svg><use href="#folder"/></svg>Vết da của tôi</a>
+      <a href="../articles.html?s=user"><svg><use href="#book"/></svg>Kiến thức</a>
+      <a href="../about.html?s=user"><svg><use href="#info"/></svg>Giới thiệu</a>
+      <a class="logout" href="../about.html"><svg><use href="#logout"/></svg>Đăng xuất</a>
+    </nav>
+    <svg class="contours" viewBox="0 0 260 360" aria-hidden="true"></svg>
+  </aside>
+  <main>
+    <h1>Kiểm tra ảnh</h1>
+    <p class="notice"><svg aria-hidden="true"><use href="#info"/></svg>Hệ thống hỗ trợ chẩn đoán, kết quả chỉ mang tính tham khảo và không thay thế chẩn đoán của bác sĩ da liễu.</p>
+    <section class="drop" aria-label="Tải ảnh vùng da">
+      <div id="initial">
+        <img class="illustration" src="camera.svg" alt="">
+        <h2 class="desktop">Kéo thả ảnh vào đây</h2>
+        <h2 class="mobile">Chọn ảnh vùng da</h2>
+        <p>JPG, PNG hoặc WEBP, tối đa 10 MB</p>
+        <div class="buttons">
+          <button id="choose"><svg><use href="#upload"/></svg><span class="desktop">Chọn ảnh</span><span class="mobile">Chọn từ thư viện</span></button>
+          <button class="mobile secondary" id="capture"><svg><use href="#camera"/></svg>Chụp ảnh</button>
+        </div>
+      </div>
+      <div id="selected" hidden>
+        <div class="photo">[ẢNH DA]</div>
+        <div class="buttons">
+          <button id="submit"><svg><use href="#scan"/></svg>Kiểm tra ảnh</button>
+          <button id="replace" class="secondary">Chọn ảnh khác</button>
+        </div>
+      </div>
+      <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <input id="snapshot" type="file" accept="image/*" capture="environment" hidden>
+      <p role="alert" hidden></p>
+    </section>
+    <section class="guide">
+      <h2>Hướng dẫn chụp ảnh</h2>
+      <ul>
+        <li>
+          <svg class="light" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="10" fill="#ffd36b"/>
+            <path d="M24 5v5m0 28v5M5 24h5m28 0h5M10.5 10.5l3.5 3.5m20 20 3.5 3.5m0-27L34 14M14 34l-3.5 3.5"/>
+          </svg>
+          <div><h3>Đủ ánh sáng</h3><p>Chọn nơi sáng đều, tránh để bóng che vùng da.</p></div>
+        </li>
+        <li>
+          <svg class="focus" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M7 18v-6q0-5 5-5h6m12 0h6q5 0 5 5v6m0 12v6q0 5-5 5h-6m-12 0h-6q-5 0-5-5v-6"/>
+            <circle cx="24" cy="24" r="10" fill="#94d7bf"/><circle cx="24" cy="24" r="4" fill="#226450"/>
+          </svg>
+          <div><h3>Ảnh rõ nét</h3><p>Giữ chắc điện thoại, chạm vào vùng da để lấy nét.</p></div>
+        </li>
+        <li>
+          <svg class="center" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="10" y="4" width="28" height="40" rx="6" fill="#ffcca9"/>
+            <path d="M21 39h6M19 20v-3h3m4 0h3v3m0 5v3h-3m-4 0h-3v-3"/>
+            <circle cx="24" cy="22.5" r="1.5" fill="currentColor"/>
+          </svg>
+          <div><h3>Căn giữa vùng da</h3><p>Đặt vùng da cần kiểm tra vào giữa khung hình.</p></div>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <script src="image-check.js"></script>
+</body>
+</html>

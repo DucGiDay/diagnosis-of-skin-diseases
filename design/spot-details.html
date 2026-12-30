@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chi tiết vết da</title>
+<link rel="stylesheet" href="style.css">
+<script src="screens.js"></script>
+<script src="ui.js"></script>
+
+<style>
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair .photo{min-height:0;aspect-ratio:1.35}
+</style></head><body>
+<script>
+const id=query.get('id')==='1'?1:0
+let spot=query.has('name')?[query.get('name'),query.get('position')]:spots[id]
+const dates=['10/12/2026','20/12/2026','30/12/2026']
+const picker=i=>`<div class="stack"><label>Ảnh ${i+1}<select>${dates.map((d,j)=>`<option ${j===i*2?'selected':''}>${d}</option>`).join('')}</select></label>${photo}</div>`
+const add=link('image-check.html','Thêm ảnh mới')
+render(back('skin-spots.html','Vết da của tôi')+`<div class="stack">
+  <div><h1>${escapeText(spot[0])}</h1><p id="position">${escapeText(spot[1])}</p></div>
+  ${notice('Nếu vết da thay đổi kích thước, màu sắc hoặc hình dạng, hãy đi khám bác sĩ da liễu.')}
+  ${renderLoadState()||`<div class="row">${add}
+    ${state==='empty'?'':link('report.html?s='+(state==='single'?'single':'multiple')+'&id='+id,'Xuất phiếu PDF','btn')}
+    <button id="edit">Sửa tên và vị trí</button><button id="delete">Xóa vết da</button></div>
+    ${state==='empty'?'<p>Chưa có ảnh.</p>':state==='single'?photo+'<p>30/12/2026 · Chỉ có một ảnh. Hãy thêm ảnh để so sánh.</p>':
+      `<h2>So sánh hai ảnh</h2><div class="pair">${picker(0)+picker(1)}</div><p id="same" hidden>Chọn hai ngày khác nhau để so sánh.</p>`}
+    <p>Ảnh chụp ở khoảng cách và ánh sáng khác nhau có thể làm vết da trông khác đi.</p>
+    ${['empty','single'].includes(state)?'':'<h2>Ảnh theo ngày</h2><div class="row">'+dates.map(d=>'<div class="item">'+photo+d+'</div>').join('')+'</div>'}
+    <small>Dữ liệu mẫu</small>`}
+  </div>`)
+const selects=document.querySelectorAll('select')
+selects.forEach(s=>s.onchange=()=>$('#same').hidden=selects[0].value!==selects[1].value)
+function edit(){spotForm(value=>{spot=value;$('h1').textContent=value[0];$('#position').textContent=value[1]},spot)}
+function removeSpot(){modal('Xóa vết da này?','','Xóa',()=>location.href='skin-spots.html?removed='+id,true)}
+if($('#edit')){$('#edit').onclick=edit;$('#delete').onclick=removeSpot}
+if(state==='edit')edit()
+if(state==='remove')removeSpot()
+</script>
+</body></html>
+

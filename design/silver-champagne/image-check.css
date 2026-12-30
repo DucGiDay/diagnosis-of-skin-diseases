@@ -1,0 +1,31 @@
+@import url("../sky/image-check.css");
+
+/* Silver Champagne shares the Sky layout. Theme only UI surfaces, never the uploaded photo. */
+:root {
+  --ink: #29292d;
+  --muted: #5c5e66;
+  --bronze: #896333;
+  --champagne: #d6b574;
+  --blue: var(--bronze);
+  --deep: #66451f;
+  --line: #e4e4e6;
+  --sky: #f5f6f8;
+  scrollbar-color: #bfc0c5 white;
+}
+::selection { background: #f2e0be }
+nav a { color: #484a52 }
+nav a[aria-current]::after { background: var(--champagne) }
+.drop { background-image: url(lake.svg) }
+.drop::before { border-color: #b8b9c0 }
+#formats { color: #5c5c63 }
+.actions .secondary { border-color: #cbb799 }
+.actions .secondary:hover { background: #f7f0e5 }
+@media (hover:hover) {
+  .drop:hover::before { border-color: #b68f54 }
+}
+.drop.ready::before { border-color: #d9dade }
+#processing::before { border-color: #e7dbca; border-top-color: var(--bronze) }
+dialog::backdrop { background: rgb(32 32 36 / .46) }
+@media (max-width: 960px) {
+  nav { box-shadow: 0 12px 16px #21222814 }
+}

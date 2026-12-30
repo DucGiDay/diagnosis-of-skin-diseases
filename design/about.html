@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giới thiệu</title>
+<link rel="stylesheet" href="style.css">
+<script src="screens.js"></script>
+<script src="ui.js"></script>
+</head><body>
+<script>
+render(`<div class="stack"><h1>Hỗ trợ nhận diện dấu hiệu trên da qua ảnh</h1>
+<p>Tải ảnh vùng da để xem gợi ý của mô hình, theo dõi vết da qua các lần chụp và in phiếu mang đi khám.</p>
+${notice()}
+<div class="row">${user?link('image-check.html','Kiểm tra ảnh'):link('register.html','Đăng ký')+link('login.html','Đăng nhập','btn')}</div>
+<section class="card"><h2>Cách dùng</h2><ol><li>Đăng nhập và chọn ảnh vùng da.</li><li>Xem dấu hiệu gợi ý và lời khuyên.</li><li>Gắn ảnh vào vết da hoặc xuất phiếu PDF.</li></ol></section>
+<h2>Giới hạn của hệ thống</h2>
+<p>Hệ thống chỉ nhận diện 8 nhóm tổn thương da liên quan tới ung thư, không nhận diện mụn, chàm, vảy nến và có thể bỏ sót ung thư.</p>
+<p>Độ chính xác · [SỐ LIỆU SAU KHI TRAIN]</p></div>`,user?'user':'guest','narrow')
+</script>
+</body></html>

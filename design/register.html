@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng ký</title>
+<link rel="stylesheet" href="style.css">
+<script src="screens.js"></script>
+<script src="ui.js"></script>
+</head><body>
+<script>
+const isRegistration=true
+const errors={wrong:'Sai tên đăng nhập hoặc mật khẩu.',locked:'Tài khoản đã bị khóa. Hãy liên hệ quản trị viên.',short:'Tên đăng nhập cần từ 3 đến 30 ký tự.',password:'Mật khẩu cần ít nhất 8 ký tự.',long:'Mật khẩu quá dài.',taken:'Tên đăng nhập đã có người dùng.'}
+render(`<form class="form card stack" action="${state==='admin'?'admin-statistics':'image-check'}.html">
+<h1>${screens[page][0]}</h1>
+<label>Tên đăng nhập<input autocomplete="off" value="${state==='admin'?'admin':''}">${isRegistration?'<small>Từ 3 đến 30 ký tự</small>':''}</label>
+<label>Mật khẩu<input type="password" autocomplete="off">${isRegistration?'<small>Ít nhất 8 ký tự</small>':''}</label>
+${errors[state]?notice(errors[state],'alert'):''}
+<button class="primary" ${state==='busy'?'disabled':''}>${state==='busy'?'Đang gửi…':screens[page][0]}</button>
+${isRegistration?link('login.html','Đã có tài khoản? Đăng nhập','link'):link('register.html','Chưa có tài khoản? Đăng ký','link')}
+</form>`,'guest')
+</script>
+</body></html>

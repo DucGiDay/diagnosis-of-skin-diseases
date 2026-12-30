@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Người dùng</title>
+<link rel="stylesheet" href="style.css">
+<script src="screens.js"></script>
+<script src="ui.js"></script>
+
+<style>
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:8px;border-bottom:1px solid #aaa}
+@media(max-width:620px){thead{display:none}td{display:block;border:none;padding:4px}tr{display:block;border:1px solid #aaa;padding:10px}td::before{content:attr(data-label) " "}}
+</style></head><body>
+<script>
+const people=[{name:'user_a',locked:false},{name:'user_b',locked:true}]
+render(heading()+(renderLoadState()||`<div class="stack"><p>Dữ liệu mẫu</p>
+<label class="filter">Tìm theo tên đăng nhập<input type="search" value="${state==='none'?'xyz':''}"></label>
+<div id="table"></div></div>`),'admin')
+function draw(){
+  const rows=people.map(({name,locked},i)=>name.includes($('input').value.toLowerCase())?`
+    <tr><td data-label="Tên đăng nhập">${name}</td><td data-label="Ngày tạo">[Ngày tạo]</td>
+    <td>${locked?'Đã khóa':'Đang hoạt động'}</td><td><button onclick="toggleLock(${i})">${locked?'Mở khóa':'Khóa'}</button></td></tr>`:'').join('')
+  $('#table').innerHTML=rows?'<table><thead><tr><th>Tên đăng nhập</th><th>Ngày tạo</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>'+rows+'</tbody></table>':empty('Không tìm thấy người dùng')
+}
+function toggleLock(i){
+  const person=people[i]
+  if(person.locked){person.locked=false;draw()}
+  else modal('Khóa tài khoản '+person.name+'?','','Khóa',()=>{person.locked=true;draw()},true)
+}
+if($('input')){$('input').oninput=draw;draw()}
+if(state==='lock')toggleLock(0)
+</script>
+</body></html>
+

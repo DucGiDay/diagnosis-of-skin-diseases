@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vết da của tôi</title>
+<link rel="stylesheet" href="style.css">
+<script src="screens.js"></script>
+<script src="ui.js"></script>
+</head><body>
+<script>
+const create='<button class="primary" id="new">Tạo vết da</button>'
+render(heading(undefined,state==='empty'||renderLoadState()?'':create)+(renderLoadState()||(state==='empty'?
+  empty('Chưa có vết da nào','Gom ảnh của cùng một vùng da để xem và so sánh theo ngày.',create):
+  `<div class="stack">${spots.map(([name,position],i)=>String(i)===query.get('removed')?'':`
+    <a class="item" href="spot-details.html?id=${i}&s=${i?'single':'compare'}">${photo}<div><h3>${name}</h3>
+    <p>${position} · ${i?1:3} ảnh</p><p>Gần nhất · ${i?'[Ngày chụp]':'30/12/2026'}</p></div></a>`).join('')}<small>Dữ liệu mẫu</small></div>`)))
+function createSpot(){spotForm(([name,position])=>location.href='spot-details.html?'+new URLSearchParams({s:'empty',name,position}))}
+if($('#new'))$('#new').onclick=createSpot
+if(state==='create')createSpot()
+</script>
+</body></html>

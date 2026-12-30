@@ -1,0 +1,28 @@
+@import url("../sky/image-check.css");
+
+/* Keep Sky's layout and interaction states, changing only the palette. */
+:root {
+  --ink: #102f22;
+  --muted: #4c6659;
+  --blue: #087942;
+  --deep: #055932;
+  --line: #dcebe1;
+  --sky: #eefaf1;
+  scrollbar-color: #a2cdb2 white;
+}
+::selection { background: #bbefcd }
+nav a { color: #3c5749 }
+.drop { background-image: url(lake.svg) }
+.drop::before { border-color: #88c49c }
+#formats { color: #406951 }
+.actions .secondary { border-color: #9fceb1 }
+.actions .secondary:hover { background: #dcf5e4 }
+@media (hover:hover) {
+  .drop:hover::before { border-color: #42a76b }
+}
+.drop.ready::before { border-color: #bcdfc8 }
+#processing::before { border-color: #b3e4c6; border-top-color: var(--blue) }
+dialog::backdrop { background: rgb(9 38 23 / .46) }
+@media (max-width: 960px) {
+  nav { box-shadow: 0 12px 16px #16462b14 }
+}

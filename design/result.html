@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết quả</title>
+<link rel="stylesheet" href="style.css">
+<script src="screens.js"></script>
+<script src="ui.js"></script>
+</head><body>
+<script>
+const key=Object.hasOwn(cases,state)?state:'close'
+const invalid=key==='invalid', urgent=['doctor','close'].includes(key)
+const advice=invalid?'Hãy chụp lại rõ vùng da cần xem, đủ sáng và không bị mờ.':urgent?'Nên đi khám bác sĩ da liễu sớm để được kiểm tra.':'Nếu vùng da thay đổi hoặc bạn lo lắng, hãy đi khám.'
+const order=[...new Set([...cases[key],...labels.keys()])]
+const scores=order.map((id,i)=>`<div class="row between"><span>${labels[id]}</span><b>${key==='close'?(['49%','48%','2%'][i]||'&lt;1%'):'[ % ]'}</b></div>`)
+const detail=`<div class="stack"><div class="split equal">
+  ${photo}
+  <section class="stack"><h2>${suggestion(key)}</h2>
+    ${notice(advice,urgent?'advice warm':'advice')}
+    ${invalid?'':`<h3>Mức độ tin cậy của mô hình</h3>
+    ${key==='close'?'<p>Hai nhãn đầu có mức tin cậy gần bằng nhau. Mô hình chưa phân biệt rõ hai nhãn này.</p>':''}
+    ${scores.slice(0,3).join('')}
+    <details><summary>Xem đủ 10 nhãn</summary>${scores.slice(3).join('')}</details>`}
+  </section></div>
+  ${notice()}<div><p>Đã tự động lưu vào lịch sử · ${date} · Mô hình mô phỏng</p><b>${simulated}</b></div>
+  <div class="row">${invalid?'':`<button class="primary" id="attach">Gắn vào vết da</button>
+    ${link('report.html?result='+key,'Xuất phiếu PDF','btn')}`}
+    ${link('image-check.html','Kiểm tra ảnh khác',invalid?'btn primary':'btn')}
+    <button id="delete">Xóa</button>
+  </div></div>`
+render(heading('Kết quả kiểm tra')+(renderLoadState()||(state==='missing'?empty('Không tìm thấy kết quả này.','',link('history.html','Về lịch sử')):detail)))
+function attached(spot){$('#attach').replaceWith('Đã gắn vào '+spot[0])}
+function attach(){
+  modal('Gắn vào vết da','<label>Vết da<select name="id">'+spots.map(([n],i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select></label><button type="button" id="new">Tạo vết da mới</button>','Gắn ảnh',data=>attached(spots[data.get('id')]))
+  $('#new').onclick=()=>{$('dialog').close();spotForm(attached)}
+}
+function removeResult(){modal('Xóa kết quả này?','Ảnh cũng bị xóa và không khôi phục được.','Xóa',()=>location.href='history.html?removed='+key,true)}
+if($('#attach'))$('#attach').onclick=attach
+if($('#delete'))$('#delete').onclick=removeResult
+if(state==='attach')attach()
+if(state==='create')spotForm(attached)
+if(state==='remove')removeResult()
+</script>
+</body></html>

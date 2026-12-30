@@ -33,11 +33,11 @@ for (const [key,[name]] of Object.entries(screens)) page.add(new Option(name, ke
 function showState(key, state) {
   page.value = key
   variant.replaceChildren(...Object.entries(screens[key][1]).map(([id,title])=>new Option(title,id)))
-  variant.value = Object.hasOwn(screens[key][1],state) ? state : first(key)
+  variant.value = Object.hasOwn(screens[key][1],state) ? state : getDefaultState(key)
 }
 function resize(){
-  const w = Number(width.value) || stage.clientWidth, scale = Math.min(1,stage.clientWidth/w)
-  frame.style.width = w+'px'
+  const previewWidth = Number(width.value) || stage.clientWidth, scale = Math.min(1,stage.clientWidth/previewWidth)
+  frame.style.width = previewWidth+'px'
   frame.style.height = Math.floor(stage.clientHeight/scale)+'px'
   frame.style.transform = 'scale('+scale+')'
   stage.style.gridTemplateColumns = '100%'
