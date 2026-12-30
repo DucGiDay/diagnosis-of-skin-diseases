@@ -20,3 +20,6 @@ sc-be/UPLOAD_FOLDER/
 *.h5
 *.keras
 *.npz
+
+# File nháp của agent thiết kế
+.taste-skill/

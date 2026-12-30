@@ -47,6 +47,7 @@ def make_pdf(rows, lesion_name, body_part):
         pdf.set_x(x)
         pdf.multi_cell(0, size * 0.55, text, align="L", new_x="LMARGIN", new_y="NEXT")
 
+    write("SkinSight", bold=True)
     write("Phiếu thông tin tham khảo", size=20, bold=True)
     pdf.ln(3)
     write(DISCLAIMER)
@@ -89,7 +90,7 @@ def send_pdf(content, name):
 def prediction_pdf(row=Depends(get_own_prediction)):
     if row["label"] == "invalid":
         raise HTTPException(400, "Ảnh không phù hợp nên không xuất phiếu được.")
-    return send_pdf(make_pdf([row], row["lesion_name"], row["body_part"]), f"phieu-ket-qua-{row['id']}")
+    return send_pdf(make_pdf([row], row["lesion_name"], row["body_part"]), f"skin-report-{row['id']}")
 
 
 @router.get("/lesions/{lesion_id}/pdf")
@@ -100,4 +101,4 @@ def lesion_pdf(lesion=Depends(get_own_lesion), user=Depends(current_user), db=De
     ).fetchall()
     if not rows:
         raise HTTPException(400, "Vết da này chưa có ảnh nào.")
-    return send_pdf(make_pdf(rows, lesion["name"], lesion["body_part"]), f"phieu-vet-da-{lesion['id']}")
+    return send_pdf(make_pdf(rows, lesion["name"], lesion["body_part"]), f"skin-spot-report-{lesion['id']}")

@@ -23,7 +23,7 @@ def load_secret_key():
     return path.read_text()
 
 
-app = FastAPI(title="Hỗ trợ nhận diện bệnh ngoài da")
+app = FastAPI(title="SkinSight")
 app.add_middleware(SessionMiddleware, secret_key=load_secret_key(), max_age=24 * 60 * 60)
 
 for module in (accounts, predictions, lesions, report, articles, admin):

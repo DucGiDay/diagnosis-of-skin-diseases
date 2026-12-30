@@ -18,7 +18,7 @@ Thiết kế toàn bộ giao diện của web theo các màn hình ở mục 5, 
 
 - Đây là đồ án tốt nghiệp. Web sẽ được demo trước hội đồng, nên luồng chính phải hiểu được ngay khi nhìn.
 - Người dùng tải ảnh một vùng da lên. Model AI gợi ý dấu hiệu gần nhất trong 10 nhãn. Người dùng lưu lại, theo dõi vết da theo thời gian và in phiếu mang đi khám.
-- Tên dự án chưa chốt. Dùng chữ `[TÊN DỰ ÁN]` làm chỗ giữ, **không dùng tên cũ "Doctor V"** và không tự đặt tên hay vẽ logo.
+- Tên dự án là **SkinSight**, **không dùng tên cũ "Doctor V"**. Không tự vẽ logo. Bản thiết kế đã chốt là [`design/sky/`](design/sky/DESIGN.md).
 - Toàn bộ giao diện bằng tiếng Việt.
 
 **Ba loại người xem:**
@@ -283,6 +283,7 @@ Một kết quả thật từ API, đã rút gọn danh sách nhãn và số l�
 
 **Cần giữ:**
 
+- Tên file, tên biến, tên class đặt bằng tiếng Anh. Chữ trên giao diện và comment dùng tiếng Việt.
 - Phải code lại được bằng Vue 3 và CSS thường, không cần thư viện hiệu ứng nặng. Không xuất code React.
 - Font hiển thị đúng tiếng Việt có dấu, gồm cả chữ như "ặ", "ễ", "ữ".
 - Ít kiểu thành phần và dùng lại nhiều, vì code cần gọn và dễ giải thích.

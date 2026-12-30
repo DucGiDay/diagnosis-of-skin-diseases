@@ -2,7 +2,7 @@
 
 Ngày tổng hợp: 30/12/2026
 
-Dự án không còn dùng tên "Doctor V", tên mới chưa chốt. Giao diện bắt buộc đổi, không dùng React nữa. MongoDB không còn là bắt buộc.
+Dự án có tên mới là **SkinSight**, không còn dùng tên "Doctor V". Giao diện bắt buộc đổi, không dùng React nữa. MongoDB không còn là bắt buộc.
 
 > **Nguyên tắc bắt buộc:** đây là sản phẩm **hỗ trợ chẩn đoán**, không tự đưa ra chẩn đoán và không thay thế bác sĩ. Báo cáo và giao diện đều phải nhấn mạnh điều này (mục 8).
 
@@ -181,16 +181,16 @@ Số ảnh từng bệnh trong ISIC 2019:
 
 ## 6. Kế hoạch thực nghiệm
 
-Notebook: [`sc-be/model/train_10_nhan.ipynb`](sc-be/model/train_10_nhan.ipynb), chạy trên Google Colab vì máy không có GPU NVIDIA.
+Notebook: [`sc-be/model/train_10_labels.ipynb`](sc-be/model/train_10_labels.ipynb), chạy trên Google Colab vì máy không có GPU NVIDIA.
 
-**Trạng thái: chưa chạy kiểm tra.** Phần tải ảnh và chia tập từng chạy được ở bản trước trên mẫu nhỏ, sau đó cách lấy ảnh "Khỏe mạnh" đã sửa lại. Phần CNN, Derm Foundation, DermFM-Zero và so sánh là mới viết, chưa chạy lần nào, nên có thể gặp lỗi ở lần chạy đầu.
+**Trạng thái: chưa chạy trên Colab.** Phần chia tập, CNN tự xây, train lớp phân loại, chấm điểm và xuất file đã chạy thử được trên máy bằng ảnh tự tạo, để tìm lỗi code, không phải để lấy số liệu. Phần tải ảnh thật từng chạy ở bản trước, sau đó đã sửa cách lấy ảnh "Khỏe mạnh". Phần nạp Derm Foundation và DermFM-Zero chưa chạy lần nào, nên có thể gặp lỗi ở lần chạy đầu.
 
 ### Các bước
 
 1. Nhận điều khoản trên Hugging Face ở [Derm Foundation](https://huggingface.co/google/derm-foundation) và [DermFM-Zero](https://huggingface.co/redlessone/DermFM-Zero), tạo token loại Read.
-2. Mở notebook trên Colab, bật GPU, chạy với `THU_NHANH = True` để tìm lỗi. Số liệu lần này không dùng cho báo cáo.
+2. Mở notebook trên Colab, bật GPU, chạy với `QUICK_TEST = True` để tìm lỗi. Số liệu lần này không dùng cho báo cáo.
 3. Xem lại ảnh nhãn "healthy", bỏ ảnh dính tổn thương.
-4. Đổi `THU_NHANH = False`, chạy lại từ ô cấu hình.
+4. Đổi `QUICK_TEST = False`, chạy lại từ ô cấu hình.
 5. Lấy bảng kết quả và hình trong Google Drive để đưa vào báo cáo.
 6. Đo thời gian xử lý một ảnh khi chỉ có CPU, để chọn máy chạy demo (mục 9).
 7. Ghép model được chọn vào API dự đoán của backend mới.
@@ -351,16 +351,7 @@ Bắt buộc bỏ React. Các phần còn lại được phép đổi, bảng d�
 
 ## 10. Việc cần làm tiếp
 
-| Ưu tiên | Việc |
-|---|---|
-| 1 | Hỏi giảng viên: có được dùng model đã train sẵn (transfer learning) không, và tên đề tài nếu cần đổi tên đã đăng ký |
-| 2 | Nhận điều khoản hai model, chạy notebook trên Colab ở chế độ thử nhanh |
-| 3 | Đẩy project lên repo GitHub riêng tư; hủy API key Google cũ trong `sc-be/.streamlit/secrets.toml` (file này không nằm trong git) |
-| 4 | Dọn nội dung "văn bản hành chính", BERT, ElasticSearch khỏi báo cáo |
-| 5 | Chạy notebook chính thức, lấy số liệu, chọn model, đo tốc độ trên CPU |
-| 6 | Thiết kế giao diện theo [`MO_TA_THIET_KE.md`](MO_TA_THIET_KE.md), rồi làm web theo mục 9. Thư mục `backend/` đã có đủ API cho các chức năng ở mục 9, nhưng dự đoán vẫn dùng model mô phỏng; giao diện chưa làm. Thứ tự làm giao diện: đăng nhập, dự đoán, lịch sử trước; sau đó theo dõi vết da, phiếu PDF, trang quản trị. Có sẵn cảnh báo "hỗ trợ chẩn đoán" (mục 8) và không còn "Benign Moles" ngẫu nhiên |
-| 7 | Đưa web lên AWS, thử lại toàn bộ luồng demo |
-| 8 | Viết lại chương 2 và kết luận theo kết quả thật, nhấn mạnh vai trò hỗ trợ chẩn đoán |
+Theo dõi trong [TODO.md](TODO.md).
 
 ## 11. Nguồn tham khảo
 
