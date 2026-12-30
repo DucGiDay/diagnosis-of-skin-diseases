@@ -6,7 +6,7 @@ Cập nhật: 30/12/2026. Làm xong việc nào thì đổi `[ ]` thành `[x]`.
 
 - [ ] Hỏi giảng viên: có được dùng model đã train sẵn (transfer learning) không, và có cần đổi tên đề tài đã đăng ký không. Câu trả lời quyết định chương 2.
 - [ ] Hủy API key Google cũ trong `sc-be/.streamlit/secrets.toml` nếu là key của mình. File này không nằm trong git.
-- [ ] Chuyển [repo GitHub](https://github.com/DucGiDay/diagnosis-of-skin-diseases) sang **riêng tư**, đặt nhánh mặc định là `master`.
+- [ ] Chuyển [repo GitHub](https://github.com/DucGiDay/diagnosis-of-skin-diseases) sang **riêng tư**.
 
 ## Model
 
@@ -45,6 +45,10 @@ Chi tiết ở mục 7 và 8 của [SURVEY.md](SURVEY.md).
 - [ ] Thay hình chụp giao diện cũ bằng giao diện mới.
 - [ ] Viết lại chương 2 và kết luận theo số liệu thật.
 - [ ] Nhấn mạnh hệ thống chỉ **hỗ trợ chẩn đoán**, không thay thế bác sĩ.
+
+## Dọn dẹp khi xong việc
+
+- [ ] Xóa docs không cần thiết: `SURVEY.md`, `DESIGN_BRIEF.md`, các bản thiết kế thử trong `design/`, và chính file này.
 
 ## Đã xong
 
