@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản mẫu giao diện</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#dce2ee}
+#stage{flex:1;overflow:hidden;display:grid;place-items:start center;min-height:0}
+iframe{display:block;border:0;background:var(--paper);transform-origin:top center}
+footer{position:relative;display:flex;gap:18px;align-items:center;justify-content:center;background:white;border-top:1px solid var(--line);padding:10px 16px;font-size:14px}
+footer label{display:flex;gap:8px;align-items:center;color:var(--soft);font-weight:500}
+footer select{font-size:14px;min-width:0;width:185px;font-weight:600}
+footer a{display:flex;align-items:center;justify-content:center;width:44px;height:44px}
+footer label:last-of-type select{width:135px}
+@media(max-width:950px){footer span,footer b{display:none}footer{gap:6px}footer label{min-width:0}}
+@media(max-width:620px){footer{padding:5px}footer a{display:none}footer label:last-of-type{max-width:76px}footer select{padding:0 3px;font-size:13px}}
+</style>
+<script src="screens.js"></script>
+</head><body>
+<div id="stage"><iframe id="frame" title="Giao diện xem trước"></iframe></div>
+<footer>
+  <b>Bản mẫu</b>
+  <label><span>Màn hình</span><select id="page" aria-label="Màn hình"></select></label>
+  <label><span>Trạng thái</span><select id="variant" aria-label="Trạng thái"></select></label>
+  <label><span>Chiều rộng</span><select id="width" aria-label="Chiều rộng"><option value="0">Tự động</option><option value="375">375 px</option><option value="1440">1440 px</option></select></label>
+  <a id="open" target="_blank" rel="noopener" title="Mở riêng màn hình" aria-label="Mở riêng màn hình"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"/></svg></a>
+</footer>
+<script>
+const get = id => document.getElementById(id)
+const frame = get('frame'), page = get('page'), variant = get('variant'), width = get('width'), stage = get('stage')
+for (const [key,[name]] of Object.entries(screens)) page.add(new Option(name, key))
+function showState(key, state) {
+  page.value = key
+  variant.replaceChildren(...Object.entries(screens[key][1]).map(([id,title])=>new Option(title,id)))
+  variant.value = Object.hasOwn(screens[key][1],state) ? state : first(key)
+}
+function resize(){
+  const w = Number(width.value) || stage.clientWidth, scale = Math.min(1,stage.clientWidth/w)
+  frame.style.width = w+'px'
+  frame.style.height = Math.floor(stage.clientHeight/scale)+'px'
+  frame.style.transform = 'scale('+scale+')'
+  stage.style.gridTemplateColumns = '100%'
+  frame.style.justifySelf = 'center'
+}
+function navigate(){
+  get('open').href = frame.src = page.value+'.html?s='+variant.value
+}
+window.addEventListener('message', e=>{
+  if (e.source!==frame.contentWindow || !Object.hasOwn(screens,e.data?.page)) return
+  showState(e.data.page,e.data.state)
+  if (/^[a-z-]+\.html(\?|$)/.test(e.data.path)) get('open').href=e.data.path
+})
+page.onchange = ()=>{showState(page.value);navigate()}
+variant.onchange = navigate
+width.onchange = window.onresize = resize
+resize()
+page.onchange()
+</script></body></html>

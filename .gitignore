@@ -1,0 +1,22 @@
+# Bí mật
+.env
+.env.*
+secrets.toml
+*.key
+
+# Thư viện, cài lại được
+.venv/
+venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+
+# File sinh ra khi chạy
+dist/
+backend/data/
+sc-be/UPLOAD_FOLDER/
+
+# Model nặng, lưu ở Google Drive
+*.h5
+*.keras
+*.npz

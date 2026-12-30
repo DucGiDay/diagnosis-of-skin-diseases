@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phiếu thông tin tham khảo</title>
+<link rel="stylesheet" href="style.css">
+<script src="screens.js"></script>
+<script src="ui.js"></script>
+
+<style>
+@page{size:A4 portrait;margin:16mm}
+main{max-width:210mm}
+.record{display:grid;grid-template-columns:35% 1fr;gap:16px}
+.record .photo{min-height:120px}
+.notes{height:40mm;border-bottom:1px solid}
+@media print{.row{display:none}main{padding:0;font-size:11pt}.stack{display:block}.stack>*{margin-bottom:4mm}.record .photo{min-height:28mm;border:1px solid}}
+</style></head><body>
+<script>
+const multi=state==='multiple', key=['doctor','healthy','other'].includes(query.get('result'))?query.get('result'):'close'
+const dates=multi?['10/12/2026','20/12/2026','30/12/2026']:['30/12/2026']
+render(`<div class="stack"><div class="row between">
+  ${link(multi?'?s=single':'?s=multiple',multi?'Phiếu một ảnh':'Phiếu nhiều ảnh','btn')}
+  <button class="primary" onclick="window.print()">In / Lưu PDF</button></div>
+  <h1>Phiếu thông tin tham khảo</h1>
+  ${multi||query.has('id')?'<p>Vị trí trên cơ thể · '+spots[query.get('id')==='1'?1:0][1]+'</p>':''}
+  ${dates.map(d=>`<div class="record">${photo}<div>Ngày tải lên · ${d}<br>${suggestion(key)}
+    <br>Mức độ tin cậy của mô hình · ${confidence(key)}</div></div>`).join('')}
+  <p>Tên mô hình · mô phỏng<br>${simulated} · Dữ liệu mẫu</p>
+  ${notice()}<div class="notes"><strong>Ghi chú của bác sĩ</strong></div></div>`,'')
+</script>
+</body></html>
+
+

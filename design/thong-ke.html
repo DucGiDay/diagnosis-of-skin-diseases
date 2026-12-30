@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thống kê</title>
+<link rel="stylesheet" href="style.css">
+<script src="screens.js"></script>
+<script src="ui.js"></script>
+</head><body>
+<script>
+render(heading()+(status()||(state==='empty'?empty('Chưa có dữ liệu'):`<div class="stack">
+<p>Dữ liệu mẫu · Chỉ hiển thị số liệu tổng hợp</p>
+<h2 class="card">Tổng số người dùng · [Số người]</h2>
+<div class="split equal">
+<section class="card stack"><h2>Lượt kiểm tra theo ngày</h2>
+<p>[Ngày] — [Số lượt]</p><p>[Ngày] — [Số lượt]</p><p>[Ngày] — [Số lượt]</p></section>
+<section class="card"><h2>Lượt kiểm tra theo nhãn</h2>${labels.map(l=>'<div class="row between"><span>'+l+'</span><span>[Số lượt]</span></div>').join('')}</section>
+</div></div>`)),'admin')
+</script>
+</body></html>

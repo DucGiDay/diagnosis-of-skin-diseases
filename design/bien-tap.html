@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biên tập bài</title>
+<link rel="stylesheet" href="style.css">
+<script src="screens.js"></script>
+<script src="ui.js"></script>
+</head><body>
+<script>
+const fill=state!=='create'
+render(heading(fill?'Sửa bài kiến thức':'Thêm bài kiến thức')+`<form class="stack" action="bai-kien-thuc.html">
+<label>Tiêu đề<input value="${fill?articles[Number(query.get('id'))]||articles[0]:''}"></label>
+<label>Nội dung<textarea rows="7">${fill?'[NỘI DUNG BÀI VIẾT]':''}</textarea></label>
+<label>Nguồn tham khảo<input value="${fill?'[NGUỒN THAM KHẢO]':''}"></label>
+${state==='error'?notice('Không thể lưu bài. Nội dung vẫn còn ở đây. Hãy thử lại.','alert'):''}
+<div class="row"><button class="primary" ${state==='busy'?'disabled':''}>${state==='busy'?'Đang lưu…':'Lưu bài'}</button>${link('bai-kien-thuc.html','Hủy','btn')}</div></form>`,'admin','narrow')
+</script>
+</body></html>
