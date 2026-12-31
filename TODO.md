@@ -19,14 +19,15 @@ Chi tiết ở mục 6 của [SURVEY.md](SURVEY.md). Notebook: [train_10_labels_
 - [ ] Xem lại ảnh nhãn "healthy", bỏ ảnh dính tổn thương.
 - [x] Chạy chính thức với `QUICK_TEST = False`, lưu bảng số liệu và hình.
 - [x] Chọn model tốt hơn trong hai ứng viên: DermFM-Zero.
-- [x] Đo thời gian xử lý một ảnh và RAM của DermFM-Zero khi chỉ có CPU: 2,2 giây, 1,46 GB.
+- [x] Đo thời gian xử lý một ảnh và RAM của DermFM-Zero khi chỉ có CPU: 2,4 giây, 1,57 GB.
 - [x] Ghép model thật vào hàm `predict()` trong [backend/model.py](backend/model.py).
-- [ ] Chép `skin_model.onnx` từ Google Drive vào `backend/data/`, chạy web và thử bằng ảnh demo.
-- [ ] Chạy [choose_warning_level.ipynb](training/choose_warning_level.ipynb) trên Colab, lấy số thay cho `CANCER_WARNING_LEVEL` trong [backend/model.py](backend/model.py), đang để tạm 20%.
+- [x] Chép `skin_model.onnx` từ Google Drive vào `backend/data/`, chạy web và thử bằng ảnh demo.
+- [x] Chọn mức cảnh báo ung thư bằng [choose_warning_level.ipynb](training/choose_warning_level.ipynb): 15%.
 - [x] Sắp xếp lại notebook từ Colab, ghi cách chạy vào [README.md](README.md).
-- [ ] Chạy mục 1 và 2 của [evaluate_saved.ipynb](training/evaluate_saved.ipynb) để có số trên ảnh chụp thường.
-- [ ] Chạy lại [report_figures.ipynb](training/report_figures.ipynb), vì hình cũ bị đè chữ và còn tên "CNN tự xây".
-- [ ] Chạy lại [export_onnx.ipynb](training/export_onnx.ipynb) để đo RAM bản PyTorch chính xác hơn, dùng cho slide ONNX.
+- [x] Đo riêng trên ảnh chụp thường bằng [evaluate_saved.ipynb](training/evaluate_saved.ipynb): DermFM-Zero vẫn hơn Derm Foundation.
+- [x] Đo mức cảnh báo 15% trên ảnh chụp thường: cảnh báo được 97% ảnh ung thư, báo nhầm 69% ảnh bệnh khác.
+- [x] Vẽ lại hình bằng [report_figures.ipynb](training/report_figures.ipynb), lưu ở `skin_cancer_train/report` trên Drive.
+- [x] Đo lại RAM bản PyTorch bằng [export_onnx.ipynb](training/export_onnx.ipynb): 3,58 GB.
 
 ## Web
 

@@ -241,8 +241,48 @@ Tỷ lệ đúng trên tập test, lấy từ `results_by_source.csv`:
 | Ảnh không phù hợp | 198 | 0,975 | 1,000 | 1,000 |
 
 - **Người dùng web chụp bằng điện thoại, nên con số sát thực tế nhất là 58%, không phải 77%.** Con số 77% cao hơn một phần nhờ hai nhãn dễ là "healthy" và "invalid". Báo cáo và slide phải nói cả hai số.
-- Trên 24 ảnh demo, đều là ảnh chụp thường chưa thấy khi pretrain, DermFM-Zero đúng 13, Derm Foundation 16, CNN 14. Mẫu này quá nhỏ để kết luận. Mục 2 của [`training/evaluate_saved.ipynb`](training/evaluate_saved.ipynb) đo lại trên toàn bộ ảnh chụp thường, **chưa chạy**.
+- Trên 24 ảnh demo, DermFM-Zero đúng 13, Derm Foundation 16, CNN 14. Mẫu này quá nhỏ, bảng dưới đo trên toàn bộ ảnh.
+
+So hai ứng viên theo từng loại ảnh, **chỉ tính ảnh DermFM-Zero chưa thấy khi pretrain**, đo bằng mục 2 của [`training/evaluate_saved.ipynb`](training/evaluate_saved.ipynb):
+
+| Loại ảnh | Số ảnh | Balanced accuracy, Derm Foundation | Balanced accuracy, DermFM-Zero | Chênh lệch, khoảng tin cậy 95% | Phát hiện melanoma (Derm / DermFM) |
+|---|---|---|---|---|---|
+| **Ảnh chụp thường** | 431 | 0,517 | **0,646** | +0,060 đến +0,204 | 0,600 / 0,600 |
+| Ảnh soi da MILK10k | 431 | 0,554 | 0,714 | +0,093 đến +0,231 | 0,427 / 0,733 |
+| Ảnh soi da ISIC 2019 | 230 | 0,642 | 0,725 | +0,022 đến +0,145 | 0,321 / 0,571 |
+
+- **DermFM-Zero hơn rõ ràng ở cả ba loại ảnh**, kể cả ảnh chụp thường. Không khoảng tin cậy nào chứa 0.
+- DermFM-Zero chưa thấy ảnh chụp thường nào trong tập test khi pretrain, nên con số 58% không bị cao ảo. Cả 249 ảnh đã thấy đều thuộc ISIC 2019.
+- Riêng melanoma trên ảnh chụp thường thì hai model ngang nhau, đều nhận ra 60%.
 - Không chọn lại model theo tập test, vì quy tắc chọn đã đặt trước trên tập val.
+
+### Mức cảnh báo ung thư: 15%
+
+Web cảnh báo khi model đoán một nhãn ung thư, hoặc khi tổng xác suất của ba nhãn ung thư từ 15% trở lên. Mức này chọn trên tập val theo quy tắc đặt trước: mức cao nhất vẫn cảnh báo được ít nhất 95% ảnh ung thư (15% đạt 95,9%, 20% chỉ đạt 94,8%).
+
+Kết quả trên tập test:
+
+| | Chỉ dựa vào nhãn cao nhất | Có mức cảnh báo 15% |
+|---|---|---|
+| Ảnh ung thư được cảnh báo (602 ảnh) | 77,4% | **96,3%** |
+| Riêng melanoma (215 ảnh) | 71,6% | **93,5%** |
+| Báo nhầm ở ảnh bệnh không phải ung thư (739 ảnh) | 22,6% | 51,3% |
+| Báo nhầm ở ảnh da khỏe và ảnh không phù hợp (406 ảnh) | 0,2% | 1,0% |
+
+- Số ảnh ung thư không được cảnh báo giảm từ khoảng 136 xuống khoảng 22 trên 602 ảnh.
+- **Cái giá:** khoảng một nửa ảnh bệnh không phải ung thư bị báo nhầm. Nhóm này gồm cả dày sừng quang hóa, vốn cũng nên đi khám. Chấp nhận được vì cảnh báo chỉ nhắc đi khám, còn bỏ sót ung thư nguy hiểm hơn.
+- Model **không** chính xác hơn. Chỉ có cách dùng kết quả của model là an toàn hơn.
+
+Riêng **ảnh chụp thường** trong tập test (431 ảnh, gần với ảnh người dùng web nhất):
+
+| | Chỉ dựa vào nhãn cao nhất | Có mức cảnh báo 15% |
+|---|---|---|
+| Ảnh ung thư được cảnh báo (216 ảnh) | 74,1% | **96,8%** |
+| Riêng melanoma (75 ảnh) | 61,3% | **93,3%** |
+| Báo nhầm ở ảnh bệnh không phải ung thư (215 ảnh) | 34,0% | 68,8% |
+
+- Khả năng cảnh báo giữ được trên ảnh chụp thường, nhưng báo nhầm nhiều hơn: hơn 2/3 ảnh bệnh không phải ung thư.
+- Trang Giới thiệu dùng số của ảnh chụp thường, vì sát với người dùng hơn.
 
 ### Đưa vào báo cáo và slide
 
@@ -261,17 +301,17 @@ Mỗi lần thêm code thì bổ sung bảng này. Hình 1 và 2 tạo bằng [`
 | Vấn đề đã giải quyết (mục 7) | Có, phần chính | Có, phần chính |
 | Sơ đồ ảnh → model nền → lớp phân loại → xác suất 10 nhãn | Có | Có |
 | Vì sao dùng ONNX, kèm thời gian xử lý và RAM đo bằng [`training/export_onnx.ipynb`](training/export_onnx.ipynb) | Có, phần triển khai | Có, một slide riêng |
-| Mức cảnh báo ung thư, đo bằng [`training/choose_warning_level.ipynb`](training/choose_warning_level.ipynb) | Có, bảng có và không có cảnh báo trên tập test | Một câu, sau khi có số thật |
+| Mức cảnh báo ung thư, đo bằng [`training/choose_warning_level.ipynb`](training/choose_warning_level.ipynb) | Có, bảng có và không có cảnh báo trên tập test | Có, một câu: trên ảnh chụp thường cảnh báo được 97% ảnh ung thư, đổi lại báo nhầm hơn 2/3 ảnh bệnh khác |
 | Code xuất ONNX, code vẽ hình | Không, chỉ nhắc tên file | Không |
 | Giới hạn: bỏ sót khoảng 1/3 ảnh melanoma, chỉ hỗ trợ chẩn đoán | Có | Có |
 
 **Ý chính của slide "Vì sao dùng ONNX":**
 
-1. Vấn đề: máy chủ không có GPU. Nạp cả DermFM-Zero bằng PyTorch tốn khoảng 9,3 GB RAM (số tham khảo) và phải cài thêm mã của tác giả.
+1. Vấn đề: máy chủ không có GPU. Chạy DermFM-Zero bằng PyTorch tốn 3,58 GB RAM, phải cài PyTorch và mã riêng của tác giả.
 2. Cách làm: chỉ giữ phần xử lý ảnh, gộp với lớp phân loại đã train, xuất thành một file ONNX. Không train lại.
-3. Kết quả: RAM cao nhất 1,46 GB, 2,2 giây một ảnh, kết quả trên 5 ảnh demo không đổi. Web chỉ cần cài `onnxruntime`.
+3. Kết quả: RAM còn 1,57 GB, giảm hơn một nửa. Kết quả trên 5 ảnh demo không đổi. Web chỉ cần cài `onnxruntime`.
 
-RAM giảm chủ yếu vì bỏ phần đọc văn bản và các bản sao lúc nạp, không phải vì ONNX nén model. ONNX cũng không làm model chính xác hơn.
+RAM giảm chủ yếu vì bỏ phần đọc văn bản và các bản sao lúc nạp, không phải vì ONNX nén model. ONNX cũng không làm model chính xác hơn, và tốc độ gần như không đổi (2,40 so với 2,46 giây một ảnh). **Không dùng số 9,3 GB đã đo trước đó**, vì lần đó tính lẫn cả TensorFlow.
 
 ## 7. Báo cáo cần sửa
 
@@ -336,6 +376,7 @@ Bảng dưới là **bản nháp**, sinh viên phải tự đọc và sửa cho 
 | Em có dùng AI không? | Có. Em dùng Claude Code để viết phần lớn code web và notebook. Em chốt phạm vi, công nghệ, giao diện, chạy train và lấy số liệu. |
 | CNN này em tự nghĩ ra à? | Không. Kiến trúc lấy từ bài hướng dẫn của TensorFlow, train từ đầu với 10 nhãn để làm mốc so sánh. |
 | DermFM-Zero em tự train à? | Không. Đó là model có sẵn, chỉ lớp phân loại 10 nhãn được train thêm. |
+| Trên hình minh họa, sao Derm Foundation đúng 6/8 còn model em chọn chỉ đúng 5/8? | Ảnh lấy tự động, mỗi bệnh một ảnh, em không chọn ảnh đẹp. 8 ảnh quá ít để so. Trên 1.747 ảnh test, DermFM-Zero đạt 0,771, Derm Foundation đạt 0,678. |
 | Code cũ lấy ở đâu? | Là đồ án trước của bạn em. Em khảo sát, tìm ra các lỗi rồi làm lại web mới, không dùng lại code đó. Phần còn giữ là ý tưởng đề tài và kiến trúc CNN làm mốc so sánh. |
 
 ### Vấn đề đã giải quyết
@@ -348,9 +389,14 @@ Bảng dưới là **bản nháp**, sinh viên phải tự đọc và sửa cho 
 | Điểm có thể cao ảo vì model nền đã thấy ảnh test | Chấm riêng 1.498 ảnh chưa thấy | Còn 0,750, vẫn cao nhất |
 | Nhiều ảnh chụp cùng một tổn thương | Chia tập theo tổn thương, không chia ngẫu nhiên | Không có tổn thương nằm ở cả train và test |
 | Người dùng đưa ảnh da khỏe hoặc ảnh linh tinh | Thêm nhãn "healthy" và "invalid" | 1/602 ảnh ung thư bị báo nhầm vào hai nhãn này |
-| Model nặng, máy chủ không có GPU | Bỏ phần đọc văn bản, xuất ONNX | RAM 1,46 GB, 2,2 giây một ảnh |
+| Model bỏ sót ung thư khi chỉ xem nhãn cao nhất | Cảnh báo khi tổng xác suất ung thư từ 15% | Ảnh ung thư được cảnh báo từ 77,4% lên 96,3% |
+| Model nặng, máy chủ không có GPU | Bỏ phần đọc văn bản, xuất ONNX | RAM từ 3,58 GB xuống 1,57 GB, 2,4 giây một ảnh |
 
-Chưa giải quyết được: vẫn bỏ sót khoảng 1/3 ảnh melanoma. Phải nói thẳng trong báo cáo và slide.
+Chưa giải quyết được, phải nói thẳng trong báo cáo và slide:
+
+- Model vẫn gọi sai tên khoảng 1/3 ảnh melanoma. Mức cảnh báo giúp nhắc đi khám, không giúp gọi đúng tên bệnh.
+- Báo nhầm nhiều: khoảng một nửa ảnh bệnh không phải ung thư, với ảnh chụp thường là hơn 2/3.
+- Ảnh chụp thường chỉ đúng 58%.
 
 ### Câu hỏi hội đồng dễ hỏi
 
@@ -459,10 +505,10 @@ Bắt buộc bỏ React. Các phần còn lại được phép đổi, bảng d�
 
 | | Nạp cả model bằng PyTorch | File ONNX |
 |---|---|---|
-| RAM cao nhất | 9,3 GB | 1,46 GB |
-| Model xử lý một ảnh | 2,5 giây | 2,2 giây |
+| RAM cao nhất | 3,58 GB | 1,57 GB |
+| Model xử lý một ảnh | 2,46 giây | 2,40 giây |
 
-- Kết quả hai cách trên 5 ảnh demo giống nhau (lệch 0,0000). Con số 9,3 GB đo khi TensorFlow cũng có thể đang được nạp, nên chỉ để tham khảo.
+- Kết quả hai cách trên 5 ảnh demo giống nhau (lệch 0,0000). Hai cách đo trong cùng một phiên, mỗi cách một tiến trình riêng, bằng [`training/export_onnx.ipynb`](training/export_onnx.ipynb).
 - Chọn `m7i-flex.large` (8 GB). `t3.small` có 2 GB, quá sát khi cộng thêm hệ điều hành và web. Tốc độ trên EC2 **chưa đo**.
 - Gói AWS free hết sau 6 tháng hoặc khi hết credit, rồi tài khoản tự đóng. Cần so ngày hết hạn với ngày bảo vệ và chỉ bật máy khi cần.
 - Không có tên miền thì link tạm của Cloudflare đổi mỗi lần chạy lại.

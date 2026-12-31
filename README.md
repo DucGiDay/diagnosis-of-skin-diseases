@@ -56,6 +56,8 @@ cd backend
 
 Chạy trên [Google Colab](https://colab.research.google.com): **File → Upload notebook**, chọn file trong thư mục `training/`. Mỗi notebook chạy riêng được, từ ô đầu đến ô cuối.
 
+Giải thích từng notebook, thứ tự chạy và cách thử ảnh của mình: [training/README.md](training/README.md).
+
 **Đã train xong rồi thì chỉ cần mở notebook ứng với việc muốn làm, không phải train lại.**
 
 | Muốn làm gì | Notebook | Loại máy | Hugging Face |
