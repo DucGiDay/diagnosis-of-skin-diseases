@@ -226,6 +226,7 @@ Balanced accuracy của hai ứng viên:
 - Chọn trên validation theo quy tắc ở mục 3. Khoảng tin cậy không chứa 0 nên chênh lệch rõ ràng.
 - DermFM-Zero đã thấy 249/1.747 ảnh test khi pretrain. Bỏ các ảnh này thì điểm giảm còn 0,750 nhưng vẫn cao hơn Derm Foundation. Báo cáo nên ghi cả hai số.
 - Trên ảnh chưa thấy, DermFM-Zero nhận ra 65,2% ảnh melanoma, tức là vẫn bỏ sót khoảng 1/3. Đây là hạn chế phải ghi rõ.
+- Ở Bệnh viện Da liễu Trung ương, khoảng 90% trong hơn 100 ca ung thư hắc tố giai đoạn 2020–2026 nằm ở bàn chân và móng chân ([Tuổi Trẻ](https://tuoitre.vn/dau-hieu-mac-ung-thu-tu-vet-den-o-ban-tay-mong-chan-100261221123440314.htm)). Chưa kiểm tra bộ dữ liệu có bao nhiêu ảnh ở vùng này, nên chưa nói được model nhận tốt ở đó hay không. Nên đưa vào phần hạn chế của báo cáo và slide.
 - Derm Foundation không công bố danh sách ảnh pretrain nên không kiểm tra được theo cách này.
 
 ### Kết quả theo loại ảnh

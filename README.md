@@ -43,6 +43,12 @@ cd backend
 .venv\Scripts\python create_admin.py ten_dang_nhap
 ```
 
+Đăng 8 bài kiến thức có sẵn trong [articles/](articles/) (vẫn ở thư mục `backend`). Bài đã có thì được bỏ qua:
+
+```powershell
+.venv\Scripts\python add_articles.py
+```
+
 Khi sửa giao diện, chạy thêm `npm run dev` trong `frontend/` để thấy thay đổi ngay.
 
 ## Kiểm thử

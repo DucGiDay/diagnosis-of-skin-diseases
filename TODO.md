@@ -33,7 +33,8 @@ Chi tiết ở mục 6 của [SURVEY.md](SURVEY.md). Notebook: [train_10_labels_
 
 - [ ] Thử trên điện thoại thật, nhất là nút Chụp ảnh.
 - [x] Điền độ chính xác vào [trang Giới thiệu](frontend/src/pages/About.vue).
-- [ ] Viết các bài kiến thức, bài nào cũng phải có nguồn tham khảo.
+- [x] Soạn nháp 8 bài kiến thức trong [articles/](articles/), bài nào cũng có nguồn.
+- [x] Đọc lại và đăng 8 bài lên web trên máy bằng `python add_articles.py` trong `backend/`.
 - [x] Viết [README.md](README.md) hướng dẫn cài và chạy project.
 
 ## Đưa lên mạng
@@ -42,6 +43,7 @@ Chi tiết ở mục 9 của [SURVEY.md](SURVEY.md).
 
 - [ ] So ngày hết hạn gói AWS free với ngày bảo vệ.
 - [ ] Chọn máy EC2 theo RAM và tốc độ đã đo, chạy web qua Cloudflare Tunnel.
+- [ ] Chốt chỗ lưu ảnh và database trên máy chủ. Đổi chỗ bằng biến môi trường `DATA_DIR`, không phải sửa code.
 - [ ] Thử lại toàn bộ luồng demo trên bản đã đưa lên mạng.
 
 ## Yêu cầu của giám thị
