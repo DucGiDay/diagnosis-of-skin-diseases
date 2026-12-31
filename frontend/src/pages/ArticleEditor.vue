@@ -36,7 +36,10 @@ async function save() {
     <LoadStatus :loading="loading" :error="error" @retry="load" />
     <form v-if="article" class="form" @submit.prevent="save">
       <label>Tiêu đề <input v-model="article.title" required /></label>
-      <label>Nội dung <textarea v-model="article.content" required rows="12"></textarea></label>
+      <label>
+        Nội dung <textarea v-model="article.content" required rows="12"></textarea>
+        <small class="hint">Để một dòng trống giữa các đoạn. Tiêu đề nhỏ viết riêng một dòng, không có dấu chấm ở cuối.</small>
+      </label>
       <label>Nguồn tham khảo <textarea v-model="article.source" required rows="3"></textarea></label>
       <p v-if="saveError" role="alert">{{ saveError }}</p>
       <div class="actions">
