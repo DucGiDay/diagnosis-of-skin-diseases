@@ -14,7 +14,6 @@ __pycache__/
 # File sinh ra khi chạy
 dist/
 backend/data/
-sc-be/UPLOAD_FOLDER/
 
 # Model nặng, lưu ở Google Drive
 *.h5
