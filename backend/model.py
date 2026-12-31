@@ -39,8 +39,9 @@ CANCER = {"melanoma", "basal cell carcinoma", "squamous cell carcinoma"}
 # Dày sừng quang hóa có thể tiến triển thành ung thư nên cũng cần đi khám.
 SEE_DOCTOR = CANCER | {"actinic keratosis"}
 
-# Tổng xác suất ung thư từ mức này thì cảnh báo. Đây là mức tạm, cần chọn lại trên tập val.
-CANCER_WARNING_LEVEL = 0.2
+# Tổng xác suất ung thư từ mức này thì cảnh báo. Đây là mức cao nhất vẫn cảnh báo được
+# ít nhất 95% ảnh ung thư trên tập val, chọn bằng training/choose_warning_level.ipynb.
+CANCER_WARNING_LEVEL = 0.15
 
 
 def prepare(image):

@@ -58,6 +58,11 @@ import { DISCLAIMER } from '../text.js'
         ra 69% số ảnh, tức là bỏ sót gần 1/3. Với ảnh chụp thường, không qua máy soi da, mô hình chỉ nhận đúng
         khoảng 58%.
       </p>
+      <p>
+        Để giảm bỏ sót, hệ thống nhắc đi khám khi khả năng ung thư từ 15% trở lên, dù kết quả chính là nhãn khác.
+        Trên ảnh chụp thường, 97% số ảnh ung thư được cảnh báo, đổi lại hơn 2/3 số ảnh bệnh không phải ung thư
+        cũng bị cảnh báo nhầm.
+      </p>
     </div>
   </section>
 </template>
