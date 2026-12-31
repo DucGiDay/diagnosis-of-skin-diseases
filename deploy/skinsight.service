@@ -1,0 +1,16 @@
+# Chạy web, tự bật lại khi máy khởi động hoặc khi web bị lỗi.
+[Unit]
+Description=Web SkinSight
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/skinsight/backend
+# Địa chỉ và khóa Supabase. Dấu trừ: thiếu file thì web vẫn chạy và lưu ảnh trên máy.
+EnvironmentFile=-/home/ubuntu/skinsight/backend/.env
+# Chỉ nghe trong máy, bên ngoài phải đi qua Cloudflare Tunnel.
+ExecStart=/home/ubuntu/skinsight/backend/.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

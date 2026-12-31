@@ -1,0 +1,2 @@
+# Các file này chạy trên Linux, xuống dòng kiểu Windows sẽ làm chúng lỗi.
+deploy/* text eol=lf

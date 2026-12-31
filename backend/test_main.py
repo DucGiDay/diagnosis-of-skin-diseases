@@ -5,12 +5,14 @@ import tempfile
 
 os.environ["DATA_DIR"] = tempfile.mkdtemp()  # không đụng vào dữ liệu thật
 
+import httpx
 import numpy as np
 from fastapi.testclient import TestClient
 from PIL import Image
 
 import accounts
 import database
+import images
 import model
 from main import app
 
@@ -65,6 +67,44 @@ def test_predict_save_and_delete():
     client.delete(f"/api/predictions/{first['id']}")
     assert client.get(f"/api/predictions/{first['id']}").status_code == 404
     assert len(list(database.IMAGE_DIR.iterdir())) == files_before - 1
+
+
+def test_images_on_supabase(monkeypatch):
+    """Thay Supabase bằng một dict để kiểm tra lưu, đọc, xóa mà không cần mạng."""
+    bucket = {}
+
+    def fake_supabase(method, url, headers, timeout, content=None, json=None):
+        assert headers["apikey"] == "khoa-thu"
+        name = url.removeprefix("https://thu.supabase.co/storage/v1/object/skin-images").strip("/")
+        if method == "POST":
+            bucket[name] = content
+        elif method == "DELETE":
+            for prefix in json["prefixes"]:
+                bucket.pop(prefix, None)
+        return httpx.Response(200, content=bucket.get(name), request=httpx.Request(method, url))
+
+    monkeypatch.setattr(images, "SUPABASE_URL", "https://thu.supabase.co")
+    monkeypatch.setattr(images, "SUPABASE_KEY", "khoa-thu")
+    monkeypatch.setattr(images.httpx, "request", fake_supabase)
+    monkeypatch.setattr(model, "predict", lambda image: {label: float(label == "nevus") for label in model.LABELS})
+    client = new_user("dammay")
+    files_before = len(list(database.IMAGE_DIR.iterdir()))
+    result = upload(client).json()
+    url = f"/api/predictions/{result['id']}"
+    assert len(bucket) == 1 and len(list(database.IMAGE_DIR.iterdir())) == files_before
+    assert client.get(url + "/image").content == list(bucket.values())[0]
+    assert client.get(url + "/pdf").content[:4] == b"%PDF"
+
+    # Mất kết nối thì báo lỗi rõ ràng và không mất kết quả.
+    def offline(*args, **options):
+        raise httpx.ConnectError("mất mạng")
+    monkeypatch.setattr(images.httpx, "request", offline)
+    assert client.delete(url).status_code == 502
+    assert client.get(url).status_code == 200
+
+    monkeypatch.setattr(images.httpx, "request", fake_supabase)
+    assert client.delete(url).status_code == 200
+    assert bucket == {}
 
 
 def test_cannot_touch_other_users_data():

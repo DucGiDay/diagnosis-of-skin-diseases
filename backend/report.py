@@ -1,4 +1,5 @@
 """Phiếu PDF để người dùng mang đi khám."""
+import io
 import json
 from datetime import datetime, timedelta, timezone
 
@@ -6,9 +7,10 @@ import font_roboto
 from fastapi import APIRouter, Depends, HTTPException, Response
 from fpdf import FPDF
 
+import images
 import model
 from accounts import current_user
-from database import IMAGE_DIR, get_db
+from database import get_db
 from lesions import get_own_lesion
 from predictions import SELECT, get_own_prediction
 
@@ -66,7 +68,7 @@ def make_pdf(rows, lesion_name, body_part):
         if pdf.will_page_break(size):
             pdf.add_page()
         top = pdf.get_y()
-        pdf.image(IMAGE_DIR / row["image_name"], x=20, y=top, w=size, h=size, keep_aspect_ratio=True)
+        pdf.image(io.BytesIO(images.load(row["image_name"])), x=20, y=top, w=size, h=size, keep_aspect_ratio=True)
         title, details = describe(row)
         write(title, size=12, bold=True, x=26 + size)
         pdf.ln(1)

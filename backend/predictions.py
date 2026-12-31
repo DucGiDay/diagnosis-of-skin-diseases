@@ -3,14 +3,14 @@ import io
 import json
 import uuid
 
-from fastapi import APIRouter, Depends, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, Depends, Form, HTTPException, Response, UploadFile
 from PIL import Image, ImageOps
 from pydantic import BaseModel
 
+import images
 import model
 from accounts import current_user
-from database import IMAGE_DIR, get_db, now
+from database import get_db, now
 from lesions import get_own_lesion
 
 router = APIRouter(prefix="/api/predictions")
@@ -79,7 +79,9 @@ def create_prediction(file: UploadFile, lesion_id: int | None = Form(None),
 
     # Lưu lại thành file mới nên thông tin ẩn trong ảnh gốc (vị trí GPS...) bị bỏ.
     image_name = f"{uuid.uuid4().hex}.jpg"
-    image.save(IMAGE_DIR / image_name, quality=90)
+    buffer = io.BytesIO()
+    image.save(buffer, "JPEG", quality=90)
+    images.save(image_name, buffer.getvalue())
 
     cursor = db.execute(
         "INSERT INTO predictions"
@@ -107,7 +109,8 @@ def get_prediction(row=Depends(get_own_prediction)):
 
 @router.get("/{prediction_id}/image")
 def get_image(row=Depends(get_own_prediction)):
-    return FileResponse(IMAGE_DIR / row["image_name"], headers={"Cache-Control": "private, no-store"})
+    return Response(images.load(row["image_name"]), media_type="image/jpeg",
+                    headers={"Cache-Control": "private, no-store"})
 
 
 class LesionChoice(BaseModel):
@@ -129,7 +132,8 @@ def set_lesion(choice: LesionChoice, row=Depends(get_own_prediction),
 
 @router.delete("/{prediction_id}")
 def delete_prediction(row=Depends(get_own_prediction), db=Depends(get_db)):
+    # Xóa ảnh trước. Nếu lỗi thì kết quả vẫn còn để bấm xóa lại, không để sót ảnh.
+    images.delete(row["image_name"])
     db.execute("DELETE FROM predictions WHERE id = ?", (row["id"],))
     db.commit()
-    (IMAGE_DIR / row["image_name"]).unlink(missing_ok=True)
     return {"ok": True}

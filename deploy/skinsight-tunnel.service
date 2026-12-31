@@ -1,0 +1,14 @@
+# Tạo link HTTPS tạm trỏ vào web. Mỗi lần khởi động lại sẽ có link mới.
+[Unit]
+Description=Cloudflare Tunnel cho SkinSight
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=ubuntu
+ExecStart=/usr/bin/cloudflared tunnel --no-autoupdate --url http://localhost:8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

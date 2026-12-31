@@ -7,7 +7,7 @@ Thứ tự: **hoàn thành sản phẩm** (Model, Web, Đưa lên mạng) → **
 ## Làm trước
 
 - [ ] Hỏi giảng viên: có được dùng model đã train sẵn (transfer learning) không, và có cần đổi tên đề tài đã đăng ký không. Câu trả lời quyết định chương 2.
-- [ ] Hủy API key Google cũ trong `sc-be/.streamlit/secrets.toml` nếu là key của mình. File này không nằm trong git.
+- [ ] Hủy API key Google cũ của `sc-be` nếu là key của mình. File chứa key đã xóa khỏi máy, nhưng key vẫn còn hiệu lực cho tới khi hủy.
 - [ ] Chuyển [repo GitHub](https://github.com/DucGiDay/diagnosis-of-skin-diseases) sang **riêng tư**.
 
 ## Model
@@ -39,11 +39,14 @@ Chi tiết ở mục 6 của [SURVEY.md](SURVEY.md). Notebook: [train_10_labels_
 
 ## Đưa lên mạng
 
-Chi tiết ở mục 9 của [SURVEY.md](SURVEY.md).
+Làm theo từng bước trong [deploy/README.md](deploy/README.md).
 
 - [ ] So ngày hết hạn gói AWS free với ngày bảo vệ.
-- [ ] Chọn máy EC2 theo RAM và tốc độ đã đo, chạy web qua Cloudflare Tunnel.
-- [ ] Chốt chỗ lưu ảnh và database trên máy chủ. Đổi chỗ bằng biến môi trường `DATA_DIR`, không phải sửa code.
+- [x] Chốt chỗ lưu: ảnh ở Supabase Storage, database SQLite trên máy chủ. Code đã xong.
+- [x] Tạo project Supabase và bucket `skin-images`, thử bằng Supabase thật trên máy mình.
+- [ ] Tạo máy `m7i-flex.large`, cài web, lấy link Cloudflare.
+- [ ] Đo tốc độ và RAM trên EC2, ghi vào mục 9 của [SURVEY.md](SURVEY.md) để đưa vào báo cáo.
+- [ ] Đăng ký tên miền `id.vn` nếu muốn link cố định.
 - [ ] Thử lại toàn bộ luồng demo trên bản đã đưa lên mạng.
 
 ## Yêu cầu của giám thị
@@ -76,7 +79,7 @@ Chi tiết ở mục 7 và 8 của [SURVEY.md](SURVEY.md).
 
 ## Dọn dẹp khi xong việc
 
-- [ ] Đưa `sc-be` và `sc-fe` ra khỏi project. Lịch sử git vẫn còn hai thư mục này.
+- [x] Đưa `sc-be` và `sc-fe` ra khỏi project. Lịch sử git vẫn còn hai thư mục này.
 - [ ] Xóa docs không cần thiết: `SURVEY.md`, `DESIGN_BRIEF.md`, các bản thiết kế thử trong `design/`, và chính file này.
 
 ## Đã xong

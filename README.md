@@ -10,6 +10,7 @@ Web hỗ trợ nhận diện bệnh ngoài da từ ảnh. Người dùng tải �
 |---|---|
 | Giao diện | Vue 3, Vite |
 | Backend | FastAPI, SQLite |
+| Lưu ảnh | Supabase Storage, hoặc thư mục trên máy |
 | Model | [DermFM-Zero](https://huggingface.co/redlessone/DermFM-Zero) và lớp phân loại 10 nhãn, chạy bằng ONNX Runtime |
 
 ## Cài đặt
@@ -29,12 +30,27 @@ npm run build
 
 ## Chạy
 
+Có hai cách, tùy đang làm gì. Cách nào cũng cần backend, và máy cần trống khoảng 2 GB RAM khi dùng model thật.
+
+**Cách 1. Khi sửa giao diện:** mở hai cửa sổ lệnh, mỗi cửa sổ chạy một phần. Sửa code Vue là thấy ngay.
+
+| Cửa sổ | Lệnh | Cổng |
+|---|---|---|
+| Backend | `cd backend` rồi `.venv\Scripts\python -m uvicorn main:app` | 8000 |
+| Giao diện | `cd frontend` rồi `npm run dev` | 5173 |
+
+Mở http://localhost:5173.
+
+**Cách 2. Khi dùng thật và khi đưa lên mạng:** chỉ chạy backend. FastAPI gửi luôn giao diện đã build trong `frontend/dist`, nên sửa code Vue xong phải chạy lại `npm run build`.
+
 ```powershell
 cd backend
 .venv\Scripts\python -m uvicorn main:app
 ```
 
-Mở http://127.0.0.1:8000. Máy cần trống khoảng 2 GB RAM khi dùng model thật.
+Mở http://localhost:8000.
+
+**Lưu ảnh lên Supabase:** tạo `backend/.env` theo bước 2 của [deploy/README.md](deploy/README.md), rồi thêm `--env-file .env` vào cuối lệnh chạy backend. Sửa `.env` xong phải tắt backend và chạy lại. Không thêm thì ảnh nằm trong `backend/data/images`.
 
 Tạo tài khoản quản trị:
 
@@ -49,7 +65,7 @@ cd backend
 .venv\Scripts\python add_articles.py
 ```
 
-Khi sửa giao diện, chạy thêm `npm run dev` trong `frontend/` để thấy thay đổi ngay.
+Đưa web lên mạng bằng AWS và Cloudflare: [deploy/README.md](deploy/README.md).
 
 ## Kiểm thử
 

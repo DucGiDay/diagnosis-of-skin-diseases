@@ -363,7 +363,7 @@ Bảng dưới là **bản nháp**, sinh viên phải tự đọc và sửa cho 
 | Giao diện | Font mã nguồn mở | Dựng các bản thiết kế thử | Chọn bản `sky` |
 | Báo cáo, slide | *Tự điền* | Rà lỗi, gợi ý nội dung | *Tự điền* |
 
-**Code cũ (`sc-be`, `sc-fe`) là đồ án trước của bạn sinh viên**, sẽ đưa ra khỏi project khi làm xong:
+**Code cũ (`sc-be`, `sc-fe`) là đồ án trước của bạn sinh viên**, đã đưa ra khỏi project ngày 31/12/2026, chỉ còn trong lịch sử git:
 
 - `sc-fe` dựng từ mẫu [reforge](https://github.com/arifszn/reforge) (giấy phép MIT).
 - `sc-be`: `App.py`, `HIVE.py`, `utils.py` và `notebook.ipynb` **giống hệt từng byte** với repo công khai [vunglv-cntt/skincancer](https://github.com/vunglv-cntt/skincancer), tạo tháng 12/2023. README của `sc-be` còn ghi tên cuộc thi PoweringSTEMHacks.
@@ -480,7 +480,7 @@ Bắt buộc bỏ React. Các phần còn lại được phép đổi, bảng d�
 | Backend | FastAPI | Khớp với báo cáo; code Flask cũ có 4 lỗi nặng phải sửa |
 | Dữ liệu | SQLite | Một file, không cần chạy server riêng |
 | Giao diện | Vue 3, Vite | Thay React; không cần Nuxt vì đã có FastAPI và không cần SEO; code React cũ chỉ dùng để tham khảo luồng |
-| Ảnh | Lưu file trên máy chủ, chỉ chủ ảnh tải được | Thay cho base64 trong MongoDB |
+| Ảnh | Supabase Storage, bucket riêng tư, chỉ chủ ảnh xem được qua web | Thay cho base64 trong MongoDB; máy chủ hỏng hoặc hết hạn thì ảnh vẫn còn |
 
 | Bảng | Nội dung |
 |---|---|
@@ -494,7 +494,8 @@ Bắt buộc bỏ React. Các phần còn lại được phép đổi, bảng d�
 | Việc | Nơi chạy |
 |---|---|
 | Train | Google Colab, vì danh sách máy EC2 của gói AWS free không có GPU |
-| Web, backend, SQLite | Một máy AWS EC2 |
+| Web, backend, SQLite, model | Một máy AWS EC2 |
+| Ảnh người dùng | Supabase Storage |
 | Địa chỉ HTTPS | Cloudflare Tunnel |
 
 | Máy EC2 (Singapore) | RAM | Giá nếu bật cả tháng, chưa tính ổ đĩa và IP |
@@ -513,6 +514,8 @@ Bắt buộc bỏ React. Các phần còn lại được phép đổi, bảng d�
 - Chọn `m7i-flex.large` (8 GB). `t3.small` có 2 GB, quá sát khi cộng thêm hệ điều hành và web. Tốc độ trên EC2 **chưa đo**.
 - Gói AWS free hết sau 6 tháng hoặc khi hết credit, rồi tài khoản tự đóng. Cần so ngày hết hạn với ngày bảo vệ và chỉ bật máy khi cần.
 - Không có tên miền thì link tạm của Cloudflare đổi mỗi lần chạy lại.
+- Ảnh ở Supabase Storage (gói Free, 1 GB), database SQLite trên ổ đĩa có mã hóa của máy EC2. Supabase không chạy được model vì hàm của họ chỉ có 256 MB RAM.
+- Web chỉ nghe trong máy chủ, bên ngoài vào qua Cloudflare Tunnel nên không phải mở cổng web. Phần này và sơ đồ trong [deploy/README.md](deploy/README.md) nên đưa vào báo cáo; slide chỉ cần một sơ đồ.
 
 ## 10. Việc cần làm tiếp
 
