@@ -51,8 +51,8 @@ def to_json(row):
         "label": row["label"],
         "name": model.LABELS[row["label"]],
         "confidence": probabilities[row["label"]],
-        "advice": model.get_advice(row["label"]),
-        "see_doctor": row["label"] in model.SEE_DOCTOR,
+        "advice": model.get_advice(probabilities),
+        "see_doctor": model.should_see_doctor(probabilities),
         "probabilities": [
             {"label": label, "name": model.LABELS[label], "value": value}
             for label, value in sorted(probabilities.items(), key=lambda item: -item[1])

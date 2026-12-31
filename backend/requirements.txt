@@ -6,6 +6,8 @@ bcrypt==5.1.0
 itsdangerous==2.2.0
 fpdf2==2.9.0
 font-roboto==0.0.1
+onnxruntime==1.32.0
+numpy==2.4.6
 
 # Chỉ cần khi chạy test
 pytest==9.2.0

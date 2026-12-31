@@ -5,6 +5,7 @@ import tempfile
 
 os.environ["DATA_DIR"] = tempfile.mkdtemp()  # không đụng vào dữ liệu thật
 
+import numpy as np
 from fastapi.testclient import TestClient
 from PIL import Image
 
@@ -152,6 +153,40 @@ def test_pdf(monkeypatch):
         response = client.get(f"/api/predictions/{result['id']}/pdf")
         assert response.headers["content-type"] == "application/pdf" and response.content[:4] == b"%PDF"
     assert client.get(f"/api/lesions/{lesion_id}/pdf").content[:4] == b"%PDF"
+
+
+def test_model_output_matches_labels(monkeypatch):
+    class FakeSession:
+        def run(self, _, inputs):
+            assert inputs["image"].shape == (1, 3, 224, 224)
+            return [np.eye(10, dtype=np.float32)[[2]]]  # vị trí 2 trong notebook train
+
+    monkeypatch.setattr(model, "session", FakeSession())
+    assert set(model.MODEL_OUTPUTS) == set(model.LABELS)
+    for size in [(300, 200), (200, 300), (100, 100)]:
+        scores = model.predict(Image.new("RGB", size))
+        assert max(scores, key=scores.get) == "basal cell carcinoma"
+
+
+def test_warns_when_cancer_is_not_top_label(monkeypatch):
+    client = new_user("canhbao")
+    for label, melanoma, carcinoma, warned in [
+        ("nevus", 0.15, 0.15, True),  # từng nhãn thấp nhưng tổng đáng kể
+        ("nevus", 0.05, 0.05, False),
+        ("healthy", 0.3, 0.0, True),
+        ("invalid", 0.3, 0.0, True),
+        ("actinic keratosis", 0.3, 0.0, True),
+    ]:
+        scores = dict.fromkeys(model.LABELS, 0.0)
+        scores.update({"melanoma": melanoma, "basal cell carcinoma": carcinoma,
+                       label: 1 - melanoma - carcinoma})
+        monkeypatch.setattr(model, "predict", lambda image: scores)
+        result = upload(client).json()
+        assert result["label"] == label
+        assert result["see_doctor"] == warned
+        assert ("khả năng ung thư da" in result["advice"]) == warned
+        if label != "invalid":
+            assert client.get(f"/api/predictions/{result['id']}/pdf").content[:4] == b"%PDF"
 
 
 def test_invalid_image_has_no_pdf_and_no_lesion(monkeypatch):

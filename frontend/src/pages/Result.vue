@@ -84,7 +84,7 @@ function remove() {
             <h3>Mức độ tin cậy của mô hình</h3>
             <BarList :items="levels.slice(0, 3)" />
             <details>
-              <summary class="text-link">Xem đủ 10 nhãn</summary>
+              <summary class="text-link">Xem tất cả kết quả</summary>
               <BarList :items="levels.slice(3)" />
             </details>
           </section>

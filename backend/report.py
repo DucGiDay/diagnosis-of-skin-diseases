@@ -22,7 +22,8 @@ DISCLAIMER = ("Hệ thống hỗ trợ chẩn đoán, kết quả chỉ mang tí
 def describe(row):
     """Các dòng chữ đi kèm một ảnh."""
     date = datetime.fromisoformat(row["created_at"]).astimezone(VIETNAM)
-    confidence = json.loads(row["probabilities"])[row["label"]]
+    probabilities = json.loads(row["probabilities"])
+    confidence = probabilities[row["label"]]
     if row["label"] == "healthy":
         title = "Không thấy dấu hiệu bất thường trong ảnh"
     else:
@@ -30,7 +31,7 @@ def describe(row):
     details = (f"Ngày tải lên: {date:%d/%m/%Y %H:%M}\n"
                f"Mức độ tin cậy của mô hình: {confidence:.0%}\n"
                f"Mô hình: {row['model_name']}\n"
-               f"{model.get_advice(row['label'])}")
+               f"{model.get_advice(probabilities)}")
     return title, details
 
 

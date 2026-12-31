@@ -53,7 +53,11 @@ import { DISCLAIMER } from '../text.js'
         <strong>Hệ thống có thể bỏ sót ung thư.</strong> Nếu vùng da thay đổi hoặc bạn lo lắng, hãy đi khám dù kết
         quả thế nào.
       </p>
-      <p>Độ chính xác: [SỐ LIỆU SAU KHI TRAIN]</p>
+      <p>
+        Trên 1.747 ảnh kiểm tra, mô hình nhận đúng trung bình 77% trên 10 nhãn. Riêng ung thư hắc tố, mô hình nhận
+        ra 69% số ảnh, tức là bỏ sót gần 1/3. Với ảnh chụp thường, không qua máy soi da, mô hình chỉ nhận đúng
+        khoảng 58%.
+      </p>
     </div>
   </section>
 </template>
