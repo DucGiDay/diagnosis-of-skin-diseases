@@ -1,6 +1,8 @@
 # Việc cần làm tiếp
 
-Cập nhật: 30/12/2026. Làm xong việc nào thì đổi `[ ]` thành `[x]`.
+Cập nhật: 31/12/2026. Làm xong việc nào thì đổi `[ ]` thành `[x]`.
+
+Thứ tự: **hoàn thành sản phẩm** (Model, Web, Đưa lên mạng) → **cập nhật báo cáo** → **làm slide, tập duyệt**.
 
 ## Làm trước
 
@@ -10,21 +12,28 @@ Cập nhật: 30/12/2026. Làm xong việc nào thì đổi `[ ]` thành `[x]`.
 
 ## Model
 
-Chi tiết ở mục 6 của [SURVEY.md](SURVEY.md). Notebook: [train_10_labels.ipynb](sc-be/model/train_10_labels.ipynb).
+Chi tiết ở mục 6 của [SURVEY.md](SURVEY.md). Notebook: [train_10_labels_v2.0.ipynb](training/train_10_labels_v2.0.ipynb).
 
-- [ ] Nhận điều khoản Derm Foundation và DermFM-Zero trên Hugging Face, tạo token loại Read.
-- [ ] Chạy notebook trên Colab với `QUICK_TEST = True` để tìm lỗi. Phần tải ảnh thật và nạp hai model nền chưa được chạy thử.
+- [x] Nhận điều khoản Derm Foundation và DermFM-Zero trên Hugging Face, tạo token loại Read.
+- [x] Chạy notebook trên Colab với `QUICK_TEST = True` để tìm lỗi.
 - [ ] Xem lại ảnh nhãn "healthy", bỏ ảnh dính tổn thương.
-- [ ] Chạy chính thức với `QUICK_TEST = False`, lưu bảng số liệu và hình.
-- [ ] Chọn model tốt hơn trong hai ứng viên, đo thời gian xử lý một ảnh khi chỉ có CPU.
-- [ ] Ghép model thật vào hàm `predict()` trong [backend/model.py](backend/model.py), đổi `MODEL_NAME` để web bỏ dòng "Kết quả mô phỏng".
+- [x] Chạy chính thức với `QUICK_TEST = False`, lưu bảng số liệu và hình.
+- [x] Chọn model tốt hơn trong hai ứng viên: DermFM-Zero.
+- [x] Đo thời gian xử lý một ảnh và RAM của DermFM-Zero khi chỉ có CPU: 2,2 giây, 1,46 GB.
+- [x] Ghép model thật vào hàm `predict()` trong [backend/model.py](backend/model.py).
+- [ ] Chép `skin_model.onnx` từ Google Drive vào `backend/data/`, chạy web và thử bằng ảnh demo.
+- [ ] Chạy [choose_warning_level.ipynb](training/choose_warning_level.ipynb) trên Colab, lấy số thay cho `CANCER_WARNING_LEVEL` trong [backend/model.py](backend/model.py), đang để tạm 20%.
+- [x] Sắp xếp lại notebook từ Colab, ghi cách chạy vào [README.md](README.md).
+- [ ] Chạy mục 1 và 2 của [evaluate_saved.ipynb](training/evaluate_saved.ipynb) để có số trên ảnh chụp thường.
+- [ ] Chạy lại [report_figures.ipynb](training/report_figures.ipynb), vì hình cũ bị đè chữ và còn tên "CNN tự xây".
+- [ ] Chạy lại [export_onnx.ipynb](training/export_onnx.ipynb) để đo RAM bản PyTorch chính xác hơn, dùng cho slide ONNX.
 
 ## Web
 
 - [ ] Thử trên điện thoại thật, nhất là nút Chụp ảnh.
-- [ ] Điền độ chính xác vào [trang Giới thiệu](frontend/src/pages/About.vue), đang để `[SỐ LIỆU SAU KHI TRAIN]`.
+- [x] Điền độ chính xác vào [trang Giới thiệu](frontend/src/pages/About.vue).
 - [ ] Viết các bài kiến thức, bài nào cũng phải có nguồn tham khảo.
-- [ ] Viết README hướng dẫn cài và chạy project.
+- [x] Viết [README.md](README.md) hướng dẫn cài và chạy project.
 
 ## Đưa lên mạng
 
@@ -33,6 +42,16 @@ Chi tiết ở mục 9 của [SURVEY.md](SURVEY.md).
 - [ ] So ngày hết hạn gói AWS free với ngày bảo vệ.
 - [ ] Chọn máy EC2 theo RAM và tốc độ đã đo, chạy web qua Cloudflare Tunnel.
 - [ ] Thử lại toàn bộ luồng demo trên bản đã đưa lên mạng.
+
+## Yêu cầu của giám thị
+
+Tập trung vào vấn đề đã giải quyết, nói rõ phần tự làm, phần tham khảo, phần AI trợ giúp. Không trung thực thì không đạt. Phần nguồn gốc và AI chỉ để nói khi trình bày và trả lời câu hỏi, không đưa vào báo cáo. Chi tiết ở mục 7 của [SURVEY.md](SURVEY.md).
+
+- [ ] Hỏi giám thị: "báo cáo" là bản viết hay phần trình bày? Nếu là bản viết thì phải thêm mục này vào.
+- [ ] Tự đọc và sửa bảng cùng ghi chú trả lời câu hỏi cho đúng thực tế.
+- [x] Làm rõ nguồn của `sc-be`, `sc-fe`: đồ án trước của bạn sinh viên.
+- [ ] Đổi tên "CNN tự xây" trong báo cáo và slide (code vẽ hình đã đổi), vì kiến trúc lấy từ bài hướng dẫn của TensorFlow.
+- [ ] Viết lại các phần báo cáo lấy từ đề tài khác, không chỉ xóa chữ.
 
 ## Báo cáo
 
@@ -46,8 +65,15 @@ Chi tiết ở mục 7 và 8 của [SURVEY.md](SURVEY.md).
 - [ ] Viết lại chương 2 và kết luận theo số liệu thật.
 - [ ] Nhấn mạnh hệ thống chỉ **hỗ trợ chẩn đoán**, không thay thế bác sĩ.
 
+## Slide và tập duyệt
+
+- [ ] Làm slide theo bảng "Đưa vào báo cáo và slide" ở mục 6 của [SURVEY.md](SURVEY.md).
+- [ ] Tập giải thích từng file code mà không nhìn tài liệu.
+- [ ] Tập trả lời các câu hỏi ở mục 7 của [SURVEY.md](SURVEY.md).
+
 ## Dọn dẹp khi xong việc
 
+- [ ] Đưa `sc-be` và `sc-fe` ra khỏi project. Lịch sử git vẫn còn hai thư mục này.
 - [ ] Xóa docs không cần thiết: `SURVEY.md`, `DESIGN_BRIEF.md`, các bản thiết kế thử trong `design/`, và chính file này.
 
 ## Đã xong

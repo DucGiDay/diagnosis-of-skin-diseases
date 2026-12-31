@@ -9,13 +9,13 @@ Dự án có tên mới là **SkinSight**, không còn dùng tên "Doctor V". Gi
 ## 1. Kết luận chính
 
 1. **Hướng làm:** so sánh ba model trên cùng dữ liệu và cùng tập test, rồi lấy model tốt hơn trong hai model nền.
-   - Mốc so sánh: CNN tự xây (kiến trúc của project).
+   - Mốc so sánh: CNN train từ đầu, kiến trúc lấy từ bài hướng dẫn của TensorFlow (mục 7). Các bảng bên dưới còn gọi là "CNN tự xây", báo cáo và slide **không dùng tên này**.
    - Ứng viên 1: Derm Foundation (Google) + tự train lớp phân loại cuối.
    - Ứng viên 2: DermFM-Zero + tự train lớp phân loại cuối.
 2. **Câu chuyện để bảo vệ:** CNN tự xây còn yếu → áp dụng transfer learning → so sánh kết quả.
 3. **10 nhãn:** 8 nhóm tổn thương da, "Khỏe mạnh" và "Ảnh không phù hợp".
 4. **Báo cáo phải sửa một số lỗi nặng dù chọn model nào**, nhất là phần sót của đề tài "văn bản hành chính" và việc chưa có số liệu (mục 7).
-5. **Chưa có kết quả train nào.** Notebook so sánh đã viết nhưng chưa chạy.
+5. **Đã train xong, chọn DermFM-Zero.** Balanced accuracy trên tập test là 0,771, cao hơn Derm Foundation (0,678) và CNN tự xây (0,517). Số liệu ở mục 6.
 6. **Web làm bản gọn:** đăng nhập, dự đoán, lịch sử, cộng 3 chức năng mới là theo dõi vết da, phiếu PDF và trang quản trị (mục 9).
 
 ## 2. Hiện trạng sản phẩm
@@ -181,9 +181,9 @@ Số ảnh từng bệnh trong ISIC 2019:
 
 ## 6. Kế hoạch thực nghiệm
 
-Notebook: [`sc-be/model/train_10_labels.ipynb`](sc-be/model/train_10_labels.ipynb), chạy trên Google Colab vì máy không có GPU NVIDIA.
+Notebook: [`training/train_10_labels_v2.0.ipynb`](training/train_10_labels_v2.0.ipynb), chạy trên Google Colab vì máy không có GPU NVIDIA.
 
-**Trạng thái: chưa chạy trên Colab.** Phần chia tập, CNN tự xây, train lớp phân loại, chấm điểm và xuất file đã chạy thử được trên máy bằng ảnh tự tạo, để tìm lỗi code, không phải để lấy số liệu. Phần tải ảnh thật từng chạy ở bản trước, sau đó đã sửa cách lấy ảnh "Khỏe mạnh". Phần nạp Derm Foundation và DermFM-Zero chưa chạy lần nào, nên có thể gặp lỗi ở lần chạy đầu.
+**Trạng thái: đã chạy chính thức trên Colab** (`QUICK_TEST = False`). File kết quả nằm trên Google Drive, thư mục `skin_cancer_train/full`.
 
 ### Các bước
 
@@ -205,13 +205,73 @@ Notebook: [`sc-be/model/train_10_labels.ipynb`](sc-be/model/train_10_labels.ipyn
 | Ma trận nhầm lẫn | Cho thấy bệnh nào hay bị nhầm |
 | Kết quả theo loại ảnh | Ảnh điện thoại thường khó hơn ảnh soi da |
 
-Bảng kết quả, chỉ điền sau khi train thật:
+Kết quả trên tập test (1.747 ảnh, 10 nhãn):
 
-| Model | Accuracy | Balanced accuracy | Macro F1 | Phát hiện melanoma |
+| Model | Accuracy | Balanced accuracy (khoảng tin cậy 95%) | Macro F1 | Phát hiện melanoma | Ung thư bị báo healthy/invalid |
+|---|---|---|---|---|---|
+| CNN tự xây | 0,504 | 0,517 (0,491 - 0,543) | 0,495 | 0,330 | 14/602 |
+| Derm Foundation + lớp phân loại | 0,653 | 0,678 (0,653 - 0,702) | 0,666 | 0,498 | 0/602 |
+| DermFM-Zero + lớp phân loại | 0,752 | 0,771 (0,747 - 0,793) | 0,769 | 0,693 | 1/602 |
+
+### Model được chọn: DermFM-Zero
+
+Balanced accuracy của hai ứng viên:
+
+| Tập ảnh | Số ảnh | Derm Foundation | DermFM-Zero | Chênh lệch, khoảng tin cậy 95% |
 |---|---|---|---|---|
-| CNN tự xây | | | | |
-| Derm Foundation + lớp phân loại | | | | |
-| DermFM-Zero + lớp phân loại | | | | |
+| Validation (dùng để chọn) | 1.715 | 0,675 | 0,791 | +0,090 đến +0,143 |
+| Test | 1.747 | 0,678 | 0,771 | +0,067 đến +0,119 |
+| Test, chỉ ảnh DermFM-Zero chưa thấy khi pretrain | 1.498 | 0,680 | 0,750 | +0,043 đến +0,097 |
+
+- Chọn trên validation theo quy tắc ở mục 3. Khoảng tin cậy không chứa 0 nên chênh lệch rõ ràng.
+- DermFM-Zero đã thấy 249/1.747 ảnh test khi pretrain. Bỏ các ảnh này thì điểm giảm còn 0,750 nhưng vẫn cao hơn Derm Foundation. Báo cáo nên ghi cả hai số.
+- Trên ảnh chưa thấy, DermFM-Zero nhận ra 65,2% ảnh melanoma, tức là vẫn bỏ sót khoảng 1/3. Đây là hạn chế phải ghi rõ.
+- Derm Foundation không công bố danh sách ảnh pretrain nên không kiểm tra được theo cách này.
+
+### Kết quả theo loại ảnh
+
+Tỷ lệ đúng trên tập test, lấy từ `results_by_source.csv`:
+
+| Loại ảnh | Số ảnh | CNN | Derm Foundation | DermFM-Zero |
+|---|---|---|---|---|
+| **Ảnh chụp thường** (`milk_clinical`) | 431 | 0,371 | 0,508 | **0,582** |
+| Ảnh soi da MILK10k | 431 | 0,390 | 0,545 | 0,671 |
+| Ảnh soi da ISIC 2019 | 479 | 0,374 | 0,597 | 0,770 |
+| Da khỏe mạnh (3 nguồn) | 208 | 0,870 | 0,971 | 0,990 |
+| Ảnh không phù hợp | 198 | 0,975 | 1,000 | 1,000 |
+
+- **Người dùng web chụp bằng điện thoại, nên con số sát thực tế nhất là 58%, không phải 77%.** Con số 77% cao hơn một phần nhờ hai nhãn dễ là "healthy" và "invalid". Báo cáo và slide phải nói cả hai số.
+- Trên 24 ảnh demo, đều là ảnh chụp thường chưa thấy khi pretrain, DermFM-Zero đúng 13, Derm Foundation 16, CNN 14. Mẫu này quá nhỏ để kết luận. Mục 2 của [`training/evaluate_saved.ipynb`](training/evaluate_saved.ipynb) đo lại trên toàn bộ ảnh chụp thường, **chưa chạy**.
+- Không chọn lại model theo tập test, vì quy tắc chọn đã đặt trước trên tập val.
+
+### Đưa vào báo cáo và slide
+
+Mỗi lần thêm code thì bổ sung bảng này. Hình 1 và 2 tạo bằng [`training/report_figures.ipynb`](training/report_figures.ipynb).
+
+| Nội dung | Báo cáo | Slide |
+|---|---|---|
+| Hình 1: so sánh 3 model trên tập test (`compare_models.png`) | Có | Có, slide chính của phần kết quả |
+| Hình 2: ba model trên cùng một ảnh (`compare_on_images.png`) | Có | Có, để minh họa |
+| Bảng đủ chỉ số của 3 model | Có | Không, để ở slide dự phòng |
+| Kết quả theo loại ảnh, nhất là ảnh chụp thường 58% | Có | Có, cùng slide giới hạn |
+| Ma trận nhầm lẫn | Cả 3 model | Chỉ DermFM-Zero |
+| Biểu đồ quá trình train (`history_*.png`) | Có | Không |
+| Quy tắc chọn model, kiểm tra ảnh đã thấy khi pretrain | Có | Một câu, chi tiết để ở slide dự phòng |
+| Bảng tự làm, tham khảo, AI trợ giúp (mục 7) | Không, chỉ trích nguồn trong tài liệu tham khảo | Không, để ở ghi chú khi nói |
+| Vấn đề đã giải quyết (mục 7) | Có, phần chính | Có, phần chính |
+| Sơ đồ ảnh → model nền → lớp phân loại → xác suất 10 nhãn | Có | Có |
+| Vì sao dùng ONNX, kèm thời gian xử lý và RAM đo bằng [`training/export_onnx.ipynb`](training/export_onnx.ipynb) | Có, phần triển khai | Có, một slide riêng |
+| Mức cảnh báo ung thư, đo bằng [`training/choose_warning_level.ipynb`](training/choose_warning_level.ipynb) | Có, bảng có và không có cảnh báo trên tập test | Một câu, sau khi có số thật |
+| Code xuất ONNX, code vẽ hình | Không, chỉ nhắc tên file | Không |
+| Giới hạn: bỏ sót khoảng 1/3 ảnh melanoma, chỉ hỗ trợ chẩn đoán | Có | Có |
+
+**Ý chính của slide "Vì sao dùng ONNX":**
+
+1. Vấn đề: máy chủ không có GPU. Nạp cả DermFM-Zero bằng PyTorch tốn khoảng 9,3 GB RAM (số tham khảo) và phải cài thêm mã của tác giả.
+2. Cách làm: chỉ giữ phần xử lý ảnh, gộp với lớp phân loại đã train, xuất thành một file ONNX. Không train lại.
+3. Kết quả: RAM cao nhất 1,46 GB, 2,2 giây một ảnh, kết quả trên 5 ảnh demo không đổi. Web chỉ cần cài `onnxruntime`.
+
+RAM giảm chủ yếu vì bỏ phần đọc văn bản và các bản sao lúc nạp, không phải vì ONNX nén model. ONNX cũng không làm model chính xác hơn.
 
 ## 7. Báo cáo cần sửa
 
@@ -242,12 +302,62 @@ Bảng kết quả, chỉ điền sau khi train thật:
 
 ### Dùng model có sẵn có ổn không?
 
-Ổn, nếu ghi rõ phần nào có sẵn và phần nào tự làm. Phần tự làm gồm: chuẩn bị dữ liệu 10 nhãn, CNN tự xây, train lớp phân loại, đánh giá so sánh và tích hợp vào web. Nên hỏi giảng viên hướng dẫn trước khi viết lại chương 2.
+Ổn, nếu ghi rõ nguồn. Nên hỏi giảng viên hướng dẫn trước khi viết lại chương 2.
+
+### Phần tự làm, phần tham khảo, phần AI trợ giúp
+
+Giám thị yêu cầu báo cáo tập trung vào **vấn đề đã giải quyết**, và nói rõ phần nào tự làm, phần nào tham khảo, phần nào AI trợ giúp. Không trung thực thì không đạt.
+
+Sinh viên đã chốt (31/12/2026): bảng này **không đưa vào báo cáo**, chỉ là ghi chú để nói khi trình bày và trả lời câu hỏi. Báo cáo vẫn trích nguồn model, dataset và bài hướng dẫn TensorFlow trong tài liệu tham khảo, và không ghi "tự xây" cho phần lấy từ nguồn khác.
+
+Bảng dưới là **bản nháp**, sinh viên phải tự đọc và sửa cho đúng thực tế.
+
+| Phần | Nguồn có sẵn | AI trợ giúp (Claude Code) | Sinh viên làm |
+|---|---|---|---|
+| Kiến trúc CNN | [Bài hướng dẫn của TensorFlow](https://www.tensorflow.org/tutorials/images/classification), giống từng lớp | Chuyển sang 10 nhãn, thêm trọng số cho nhãn ít ảnh | Chạy train trên Colab |
+| Derm Foundation, DermFM-Zero | Google và nhóm tác giả DermFM-Zero | Tìm và so sánh các model, viết code trích đặc trưng | Nhận điều khoản, chạy trên Colab, chốt model |
+| Dữ liệu | ISIC 2019, MILK10k, MCSI, 11k Hands, COCO | Viết code lấy ảnh, gộp nhãn, chia tập | *Tự điền: đã xem lại ảnh nhãn "healthy" chưa* |
+| Lớp phân loại, đánh giá, xuất ONNX | Keras, scikit-learn, ONNX Runtime | Viết notebook, đề xuất quy tắc chọn model | Chạy thật, lấy số liệu, gửi lại lỗi để sửa |
+| Web mới (`backend/`, `frontend/`) | FastAPI, Vue 3 | Viết code và test theo yêu cầu | Chốt phạm vi, công nghệ, bộ nhãn, giao diện |
+| Giao diện | Font mã nguồn mở | Dựng các bản thiết kế thử | Chọn bản `sky` |
+| Báo cáo, slide | *Tự điền* | Rà lỗi, gợi ý nội dung | *Tự điền* |
+
+**Code cũ (`sc-be`, `sc-fe`) là đồ án trước của bạn sinh viên**, sẽ đưa ra khỏi project khi làm xong:
+
+- `sc-fe` dựng từ mẫu [reforge](https://github.com/arifszn/reforge) (giấy phép MIT).
+- `sc-be`: `App.py`, `HIVE.py`, `utils.py` và `notebook.ipynb` **giống hệt từng byte** với repo công khai [vunglv-cntt/skincancer](https://github.com/vunglv-cntt/skincancer), tạo tháng 12/2023. README của `sc-be` còn ghi tên cuộc thi PoweringSTEMHacks.
+- Web mới không dùng lại hai thư mục này. Báo cáo chỉ mô tả web mới, bỏ phần mô tả code cũ.
+- File báo cáo còn sót nội dung "văn bản hành chính", BERT, ElasticSearch của đề tài khác. Phần nào lấy từ báo cáo khác thì phải viết lại, không chỉ xóa mấy chữ đó.
+
+**Ghi chú để trả lời câu hỏi** (sửa lại cho đúng thực tế rồi nói bằng lời của mình):
+
+| Câu hỏi | Ý trả lời |
+|---|---|
+| Em có dùng AI không? | Có. Em dùng Claude Code để viết phần lớn code web và notebook. Em chốt phạm vi, công nghệ, giao diện, chạy train và lấy số liệu. |
+| CNN này em tự nghĩ ra à? | Không. Kiến trúc lấy từ bài hướng dẫn của TensorFlow, train từ đầu với 10 nhãn để làm mốc so sánh. |
+| DermFM-Zero em tự train à? | Không. Đó là model có sẵn, chỉ lớp phân loại 10 nhãn được train thêm. |
+| Code cũ lấy ở đâu? | Là đồ án trước của bạn em. Em khảo sát, tìm ra các lỗi rồi làm lại web mới, không dùng lại code đó. Phần còn giữ là ý tưởng đề tài và kiến trúc CNN làm mốc so sánh. |
+
+### Vấn đề đã giải quyết
+
+Đây là phần nên chiếm nhiều chỗ nhất trong báo cáo. Mỗi vấn đề viết theo thứ tự: vấn đề, cách làm, kết quả đo được.
+
+| Vấn đề | Cách làm | Kết quả |
+|---|---|---|
+| CNN train từ đầu nhận diện yếu | Dùng model nền có sẵn, chỉ train lớp phân loại | Balanced accuracy từ 0,517 lên 0,771 |
+| Điểm có thể cao ảo vì model nền đã thấy ảnh test | Chấm riêng 1.498 ảnh chưa thấy | Còn 0,750, vẫn cao nhất |
+| Nhiều ảnh chụp cùng một tổn thương | Chia tập theo tổn thương, không chia ngẫu nhiên | Không có tổn thương nằm ở cả train và test |
+| Người dùng đưa ảnh da khỏe hoặc ảnh linh tinh | Thêm nhãn "healthy" và "invalid" | 1/602 ảnh ung thư bị báo nhầm vào hai nhãn này |
+| Model nặng, máy chủ không có GPU | Bỏ phần đọc văn bản, xuất ONNX | RAM 1,46 GB, 2,2 giây một ảnh |
+
+Chưa giải quyết được: vẫn bỏ sót khoảng 1/3 ảnh melanoma. Phải nói thẳng trong báo cáo và slide.
 
 ### Câu hỏi hội đồng dễ hỏi
 
-- Độ chính xác bao nhiêu, đo trên tập ảnh nào?
-- Phần nào bạn tự làm, phần nào là model có sẵn?
+- Độ chính xác bao nhiêu, đo trên tập ảnh nào? Với ảnh chụp bằng điện thoại thì còn bao nhiêu?
+- Vì sao trên hình minh họa, model được chọn lại đoán sai ảnh mà model khác đoán đúng?
+- Phần nào bạn tự làm, phần nào tham khảo, phần nào AI viết? Mở một file bất kỳ và giải thích được không?
+- Vì sao không tự nghĩ ra kiến trúc CNN mà lấy từ bài hướng dẫn?
 - Ảnh test có bị trùng với ảnh train hoặc ảnh model nền đã học không?
 - "Benign Moles" được tính thế nào? (Hiện là số ngẫu nhiên, phải bỏ hoặc thay trước khi bảo vệ.)
 - Nếu app báo "Khỏe mạnh" cho người bị ung thư da thì sao?
@@ -345,7 +455,15 @@ Bắt buộc bỏ React. Các phần còn lại được phép đổi, bảng d�
 | `t3.small` | 2 GB | khoảng $19 |
 | `m7i-flex.large` | 8 GB | khoảng $87 |
 
-- Derm Foundation nặng khoảng 1,5 GB, DermFM-Zero khoảng 1,7 GB. Máy 8 GB nhiều khả năng đủ RAM, nhưng **chưa thử và chưa đo tốc độ**.
+- Backend chạy DermFM-Zero bằng file ONNX, đo trên Colab chỉ có CPU:
+
+| | Nạp cả model bằng PyTorch | File ONNX |
+|---|---|---|
+| RAM cao nhất | 9,3 GB | 1,46 GB |
+| Model xử lý một ảnh | 2,5 giây | 2,2 giây |
+
+- Kết quả hai cách trên 5 ảnh demo giống nhau (lệch 0,0000). Con số 9,3 GB đo khi TensorFlow cũng có thể đang được nạp, nên chỉ để tham khảo.
+- Chọn `m7i-flex.large` (8 GB). `t3.small` có 2 GB, quá sát khi cộng thêm hệ điều hành và web. Tốc độ trên EC2 **chưa đo**.
 - Gói AWS free hết sau 6 tháng hoặc khi hết credit, rồi tài khoản tự đóng. Cần so ngày hết hạn với ngày bảo vệ và chỉ bật máy khi cần.
 - Không có tên miền thì link tạm của Cloudflare đổi mỗi lần chạy lại.
 
